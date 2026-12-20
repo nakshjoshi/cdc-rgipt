@@ -10,3 +10,7 @@ next-env.d.ts
 *.log
 playwright-report/
 test-results/
+
+# Private continuity archive and local CMS state
+/project-context/private/
+/.cdc*/

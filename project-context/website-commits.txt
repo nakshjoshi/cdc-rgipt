@@ -1,0 +1,5 @@
+55bc2f2 Add site-wide dark mode with responsive theme controls and saved preferences
+eee4001 Sync the active CDC section with scrolling and show responsive page progress
+4ff5f8d Add six seasons of placement reports, student highlights and CDC contact tools
+791f106 Update the institute-wide CDC site, contact directories and Bengaluru placement snapshot
+5d55e6c Build the RGIPT Bengaluru CDC public homepage and content guide
