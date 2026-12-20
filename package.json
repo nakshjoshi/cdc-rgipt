@@ -1,0 +1,12 @@
+{
+  "name": "rgipt-bengaluru-cdc",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @cdc/web",
+    "build": "npm run build -w @cdc/web",
+    "start": "npm run start -w @cdc/web",
+    "typecheck": "npm run typecheck -w @cdc/web"
+  },
+  "engines": { "node": ">=22" }
+}
