@@ -2,24 +2,21 @@ import Image from "next/image";
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUp,
   ArrowUpRight,
   BookOpen,
-  BriefcaseBusiness,
-  ChartPie,
   FileText,
   GraduationCap,
   Mail,
-  MapPin,
+  Inbox,
   Phone,
   ScrollText,
   UsersRound,
 } from "lucide-react";
 import { Header } from "../components/header";
 import { CampusGallery } from "../components/campus-gallery";
+import { Contact, Footer } from "../components/contact";
 import {
   type Contact as DirectoryContact,
-  bengaluruReport,
   hiringSteps,
   jaisDepartmentCoordinators,
   jaisInternshipCommittee,
@@ -27,7 +24,10 @@ import {
   notices,
   office,
   staff,
+  viceChairMailbox,
 } from "../content/campus";
+import { Placements } from "../components/placements";
+import { PlacementHighlights } from "../components/placement-highlights";
 import { Portrait } from "../components/portrait";
 import { StudentDirectory } from "../components/student-directory";
 
@@ -103,8 +103,8 @@ function Welcome() {
             Cell<span className="period">.</span>
           </h1>
           <p className="lede">
-            From our Bengaluru office, we connect students across all RGIPT campuses with
-            employers for internships and full-time roles.
+            From our Bengaluru office, we connect students across all RGIPT campuses with employers
+            for internships and full-time roles.
           </p>
           <div className="actions">
             <a href="#recruiters" className="button primary">
@@ -164,48 +164,6 @@ function Recruiters() {
   );
 }
 
-function Placements() {
-  const report = bengaluruReport;
-  const rate =
-    report.eligible > 0 ? ((report.placed / report.eligible) * 100).toFixed(1) + "%" : "—";
-  const stats = [
-    { label: "Eligible students", value: report.eligible, icon: UsersRound },
-    { label: "Students placed", value: report.placed, icon: BriefcaseBusiness },
-    { label: "Placement rate", value: rate, icon: ChartPie },
-  ];
-  return (
-    <section id="placements" className="wrap section outcomes">
-      <div className="heading-row">
-        <div>
-          <p className="eyebrow">Bengaluru campus · {report.season}</p>
-          <h2>Placement outcomes</h2>
-        </div>
-        <a className="inline-link report-link" href={report.source}>
-          <span>
-            RGIPT annual report
-            <small>
-              Page {report.printedPage} · PDF, {report.size}
-            </small>
-          </span>
-          <ArrowUpRight />
-        </a>
-      </div>
-      <dl>
-        {stats.map(({ label, value, icon: Icon }) => (
-          <div key={label}>
-            <dt>
-              <Icon size={22} />
-              {label}
-            </dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p>The placement rate is the percentage of eligible Bengaluru students who were placed.</p>
-    </section>
-  );
-}
-
 function Students() {
   return (
     <section id="students" className="section wrap split students">
@@ -257,25 +215,26 @@ function Students() {
   );
 }
 
-function EmailLink({ person, email = person.email }: { person: DirectoryContact; email?: string }) {
+function EmailLink({ person }: { person: DirectoryContact }) {
   return (
     <a
       className="person-email"
-      href={`mailto:${email}`}
-      aria-label={`Email ${person.name} at ${email}`}
+      href={`mailto:${person.email}`}
+      aria-label={`Email ${person.name} at ${person.email}`}
     >
       <Mail size={16} />
-      <span>{email}</span>
+      <span>{person.email}</span>
     </a>
   );
 }
 
 function StaffContacts({ person }: { person: DirectoryContact }) {
-  const { phone } = person;
   return (
     <div className="staff-contacts">
-      {phone && (
+      <EmailLink person={person} />
+      {person.phones?.map((phone) => (
         <a
+          key={phone.label}
           href={`tel:${phone.number.replaceAll(" ", "")}`}
           aria-label={`Call ${person.name}, ${phone.label}, ${phone.number}`}
         >
@@ -285,9 +244,13 @@ function StaffContacts({ person }: { person: DirectoryContact }) {
             {phone.number}
           </span>
         </a>
+      ))}
+      {person.alternateEmail && (
+        <a href={`mailto:${person.alternateEmail}`} title={person.alternateEmail}>
+          <Inbox size={16} />
+          {person.alternateEmail === viceChairMailbox ? "Shared VC inbox" : "Chairman’s inbox"}
+        </a>
       )}
-      <EmailLink person={person} />
-      {person.alternateEmail && <EmailLink person={person} email={person.alternateEmail} />}
     </div>
   );
 }
@@ -360,43 +323,6 @@ function Team() {
   );
 }
 
-function Contact() {
-  return (
-    <footer id="contact">
-      <div className="wrap">
-        <div className="footer-top">
-          <div>
-            <p className="eyebrow">Contact us</p>
-            <h2>Career Development Cell</h2>
-            <a className="office" href={"mailto:" + office}>
-              <Mail size={21} />
-              {office}
-            </a>
-          </div>
-          <address>
-            <strong>RGIPT Bengaluru Campus</strong>
-            Kambalipura, Hosakote
-            <br />
-            Bengaluru, Karnataka, India
-            <a href={links.map}>
-              <MapPin size={17} />
-              Campus map <ArrowUpRight size={15} />
-            </a>
-          </address>
-        </div>
-        <div className="bottom">
-          <a href={links.institute}>
-            Rajiv Gandhi Institute of Petroleum Technology <ArrowUpRight size={15} />
-          </a>
-          <a href="#home">
-            Back to top <ArrowUp size={17} />
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export default function Home() {
   return (
     <div id="home">
@@ -408,10 +334,12 @@ export default function Home() {
         <Welcome />
         <Recruiters />
         <Placements />
+        <PlacementHighlights />
         <Students />
         <Team />
+        <Contact hiringEmail={hiringEmail} />
       </main>
-      <Contact />
+      <Footer />
     </div>
   );
 }

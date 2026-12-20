@@ -50,19 +50,83 @@ p a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px
 
 /* Persistent navigation */
 .site-header { position: sticky; top: 0; z-index: 10; background: white; border-bottom: 1px solid #e7ecf3 }
-.header-inner,.brand,#main-nav { display: flex; align-items: center }
-.header-inner { height: var(--nav); justify-content: space-between; gap: 20px }
-.brand { gap: 11px; width: max-content; white-space: nowrap }
-.brand img { object-fit: contain; width: 51px; height: auto }
-.brand span { font-weight: 820; font-size: 1.52rem; letter-spacing: -.04em; line-height: 1.06 }
-.brand small { font-size: .78rem; font-weight: 600; display: block; letter-spacing: -.01em; margin-top: 5px; color: var(--text) }
-#main-nav { gap: clamp(20px,2.45vw,46px); height: 100% }
-#main-nav a { position: relative; display: flex; align-items: center; height: 100%; font-size: .96rem; font-weight: 540; color: #384862; letter-spacing: -.015em }
+.header-inner,.brand,.brand-name,#main-nav { display: flex; align-items: center }
+.header-inner { height: var(--nav); gap: clamp(28px, 3vw, 46px); white-space: nowrap }
+.brand { gap: 12px; flex: none }
+/* Align the circular seal with the type, allowing for the motto below it. */
+.brand img { width: 54px; height: auto; transform: translateY(2px) }
+.brand-name strong { font-size: 1.78rem; font-weight: 800; letter-spacing: -.04em; line-height: 1 }
+.brand-name span {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid #c4cfde;
+  color: #243c5f;
+  font-size: 1.11rem;
+  font-weight: 620;
+  letter-spacing: -.028em;
+  line-height: 2;
+}
+#main-nav { margin-left: auto; gap: clamp(22px,2.25vw,38px); height: 100% }
+#main-nav a { position: relative; display: flex; align-items: center; height: calc(100% - 18px); font-size: .96rem; font-weight: 560; color: #344762; letter-spacing: -.015em }
 #main-nav a:hover, #main-nav [aria-current] { color: var(--blue) }
-#main-nav [aria-current]::after { content: ""; position: absolute; height: 3px; bottom: -1px; left: 0; right: 0; background: var(--blue); border-radius: 4px 4px 0 0 }
-.contact-button { min-height: 44px; padding: 8px 18px; color: var(--blue); border: 1px solid #9ab6ff; border-radius: 11px; gap: 9px; font-size: .93rem }
-.contact-button:hover { background: var(--mist); border-color: var(--blue) }
+#main-nav [aria-current]::after { content: ""; position: absolute; height: 3px; bottom: -10px; left: 0; right: 0; background: var(--blue); border-radius: 4px 4px 0 0 }
+.contact-button { min-height: 44px; padding: 8px 18px; color: var(--blue); border: 1px solid #87a9ef; border-radius: 11px; gap: 9px; font-size: .93rem }
+.contact-button:hover,.contact-button[aria-current] { background: var(--mist); border-color: var(--blue) }
 .menu-toggle { display: none }
+
+/* Let larger browser text trigger the compact header before labels collide. */
+@media (max-width: 1180px), (max-width: 74rem) {
+  .header-inner { gap: 24px }
+  .brand { gap: 10px }
+  .brand img { width: 48px }
+  .brand-name strong { font-size: 1.6rem }
+  .brand-name span { margin-left: 12px; padding-left: 12px; font-size: 1rem }
+  .contact-button { padding-inline: 14px; font-size: .9rem; gap: 8px }
+  #main-nav { gap: clamp(18px, 2vw, 24px) }
+  #main-nav a { font-size: .9rem }
+}
+@media (max-width: 990px), (max-width: 61.875rem) {
+  .header-inner { gap: 14px }
+  .menu-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; order: 3; border-radius: 11px }
+  .menu-toggle[aria-expanded="true"] { color: var(--blue); background: var(--mist) }
+  .contact-button { margin-left: auto }
+  .brand img { width: 46px }
+  #main-nav { display: none; position: absolute; inset: 100% 0 auto; background: white; padding: 10px var(--gutter) 20px; height: auto; max-height: calc(100dvh - var(--nav)); overflow-y: auto; box-shadow: 0 20px 25px #12275016; border-block: 1px solid var(--line) }
+  #main-nav.expanded { display: grid; gap: 0 }
+  #main-nav a { height: auto; font-size: 1.02rem; min-height: 52px }
+  #main-nav a+a { border-top: 1px solid #e8eef6 }
+  #main-nav [aria-current]::after { display: none }
+  #main-nav [aria-current] { font-weight: 700 }
+}
+@media (max-width: 620px), (max-width: 39rem) {
+  .header-inner { gap: 12px }
+  .brand { gap: 9px; flex-shrink: 1; white-space: normal }
+  .brand img { width: 43px; flex: none }
+  .brand-name { flex-direction: column; align-items: flex-start; gap: 4px }
+  .brand-name strong { font-size: 1.36rem; letter-spacing: -.03em }
+  .brand-name span { border: none; margin: 0; padding: 0; font-size: .8rem; line-height: 1.2; letter-spacing: -.012em; font-weight: 560 }
+  .contact-button { flex: none; gap: 6px; padding: 6px 11px; font-size: .85rem }
+}
+@media (max-width: 440px), (max-width: 28rem) {
+  .header-inner { gap: 6px }
+  .brand { gap: 8px }
+  .brand img { width: 39px }
+  .brand-name span { font-size: .75rem }
+  .contact-button { padding-inline: 9px }
+  .contact-button svg { display: none }
+}
+@media (max-width: 375px), (max-width: 24rem) {
+  .contact-button { width: 44px; padding: 0 }
+  .contact-button svg { display: block; width: 19px; height: 19px }
+  .contact-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+@media (max-width: 365px), (max-width: 21rem) {
+  .header-inner { gap: 4px }
+  .brand img { width: 35px }
+  .brand-name { gap: 2px }
+  .brand-name strong { font-size: 1.25rem }
+  .brand-name span { line-height: 1.1 }
+}
 
 /* Full colour campus gallery on a white canvas */
 .hero { display: grid; grid-template-columns: 46% 54%; align-items: center; padding-block: clamp(46px,4.6vw,78px) clamp(44px,4.6vw,76px) }
@@ -114,18 +178,7 @@ h1 .period { color: var(--orange) }
 .steps h3 { margin: 23px 0 10px }
 .steps p { line-height: 1.65 }
 
-/* Reports and student services */
-.outcomes { border-bottom: 1px solid var(--line) }
-.report-link { gap: 16px }
-.report-link small { display: block; color: var(--text); font-size: .85rem; font-weight: 440; margin-top: 2px }
-.outcomes dl { display: grid; grid-template-columns: repeat(3,1fr); margin: 40px 0 25px }
-.outcomes dl>div { display: flex; flex-direction: column-reverse; padding: 0 3.5vw; gap: 12px; border-left: 1px solid var(--line) }
-.outcomes dl>div:first-child { padding-left: 0; border: 0 }
-.outcomes dt { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 580 }
-.outcomes dd { font-size: 3rem; line-height: 1; font-weight: 650; letter-spacing: -.05em }
-.outcomes dt svg { color: var(--blue) }
-.outcomes>p { font-size: .97rem }
-.outcomes dl>div:last-child dd { color: var(--green) }
+/* Student services */
 .students { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 7% }
 .students img { width: 100%; height: 100%; max-height: 740px; object-fit: cover; object-position: 35% center; border-radius: var(--radius) }
 .resource { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 12px; border-top: 1px solid var(--line); font-weight: 630; font-size: 1.05rem }
@@ -136,19 +189,6 @@ h1 .period { color: var(--orange) }
 .notices h3 svg { color: var(--blue) }
 .notices p { font-size: .92rem }
 
-/* Campus contact */
-footer a:hover { text-decoration: underline; text-underline-offset: 4px }
-footer { background: #0b2145; color: white }
-footer .eyebrow { color: #7be8c3 }
-footer a { display: inline-flex; align-items: center; gap: 8px }
-.footer-top,.bottom { display: flex; justify-content: space-between; gap: 34px; align-items: center }
-.footer-top { padding: clamp(50px,6vw,88px) 0 }
-footer .office { margin-top: 23px; font-size: clamp(1.1rem, 1.55vw, 1.5rem) }
-address { display: grid; font-style: normal; color: #ccd9f0; padding-right: 7%; line-height: 1.7 }
-address strong { color: white; font-size: 1.12rem; margin-bottom: 5px }
-address a { margin-top: 12px; color: white; font-weight: 550 }
-.bottom { padding-block: 23px; border-top: 1px solid #ffffff30; font-size: .88rem; color: #d9e4f8 }
-
 @media (max-width: 1180px) {
   :root { --gutter: 4.5vw }
   .actions { gap: 10px }
@@ -158,8 +198,6 @@ address a { margin-top: 12px; color: white; font-weight: 550 }
   .shortcuts a>svg:first-child { width: 24px }
   .shortcuts small { font-size: .78rem }
   .split { gap: 5% }
-  #main-nav { gap: 18px }
-  #main-nav a { font-size: .9rem }
 }
 @media (min-width: 991px) and (max-width: 1220px) {
   .shortcuts a { gap: 10px; padding-inline: 12px; font-size: .93rem }
@@ -168,14 +206,6 @@ address a { margin-top: 12px; color: white; font-weight: 550 }
 }
 @media (max-width: 990px) {
   :root { --nav: 74px }
-  .menu-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; order: 3 }
-  .contact-button { margin-left: auto; white-space: nowrap }
-  .brand img { width: 45px }
-  #main-nav { display: none; position: absolute; inset: 100% 0 auto; background: white; padding: 10px var(--gutter) 20px; height: auto; box-shadow: 0 20px 25px #12275016; border-block: 1px solid var(--line) }
-  #main-nav.expanded { display: grid; gap: 0 }
-  #main-nav a { font-size: 1.05rem; min-height: 48px }
-  #main-nav [aria-current]::after { display: none }
-  #main-nav [aria-current] { font-weight: 700 }
   .button { padding-inline: 15px; font-size: .92rem; gap: 8px }
   h1 { font-size: 6.52vw }
   .institute { max-width: 31ch; text-wrap: balance }
@@ -193,13 +223,9 @@ address a { margin-top: 12px; color: white; font-weight: 550 }
   .steps { grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 40px }
   .steps li::after { display: none }
   .steps h3 { margin: 14px 0 8px }
-  .outcomes dt { font-size: .98rem }
-  .outcomes dl>div { padding: 0 14px }
-  .outcomes dl>div:last-child { padding-right: 0 }
   .students { grid-template-columns: .8fr 1.2fr; align-items: start }
   .students img { max-height: 480px }
   .students h2 { text-wrap: initial }
-  address { padding: 0 }
 }
 @media (min-width: 761px) and (max-width: 855px) {
   .actions { gap: 8px }
@@ -222,23 +248,11 @@ address a { margin-top: 12px; color: white; font-weight: 550 }
   .gallery-photos::after { inset: 60% 0 0 }
   .gallery-photos img { object-position: 58% 50% }
   .body-copy { margin-block: 15px 13px }
-  .heading-row,.footer-top { flex-direction: column; align-items: flex-start; gap: 20px }
-  .outcomes dl { grid-template-columns: 1fr; gap: 0; margin-block: 24px 15px }
-  .outcomes dl>div,.outcomes dl>div:first-child { padding: 16px 0; flex-direction: row; align-items: center; justify-content: space-between; border: 0; border-bottom: 1px solid var(--line) }
-  .outcomes dd { font-size: 1.6rem }
+  .heading-row { flex-direction: column; align-items: flex-start; gap: 20px }
   .students img { aspect-ratio: 1.7; height: auto; object-position: 35% 40% }
   .students .body-copy { margin-bottom: 26px }
-  .bottom { flex-wrap: wrap; gap: 16px }
-  .footer-top { gap: 38px }
-  .footer-top h2 { font-size: 2rem }
 }
 @media (max-width: 560px) {
-  .header-inner { gap: 12px }
-  .brand { gap: 8px }
-  .brand img { width: 40px }
-  .brand span { font-size: 1.23rem }
-  .brand small { font-size: .7rem; margin-top: 3px }
-  .contact-button { gap: 6px; padding: 6px 12px; font-size: .85rem }
   .institute { max-width: 30ch; text-wrap: balance; font-size: .84rem }
   .intro .lede { font-size: 1.02rem }
   h1 { font-size: 12.9vw }
@@ -256,20 +270,8 @@ address a { margin-top: 12px; color: white; font-weight: 550 }
   .steps li { padding-left: 55px }
   .steps span { position: absolute; top: 0; left: 0; width: 38px; height: 38px; font-size: .85rem }
   .steps h3 { margin-top: 0 }
-  .bottom { font-size: .85rem }
-}
-@media (max-width: 425px) {
-  .header-inner { gap: 6px }
-  .contact-button { padding-inline: 9px }
-  .contact-button svg { display: none }
 }
 @media (max-width: 365px) {
-  .header-inner { gap: 4px }
-  .brand img { width: 34px }
-  .brand small { font-size: .65rem }
-  .contact-button { width: 44px; padding: 0 }
-  .contact-button svg { display: block; width: 19px; height: 19px }
-  .contact-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .actions .button { padding-inline: 9px; font-size: .82rem }
   .actions .secondary svg { display: none }
   .shortcuts { padding-inline: 12px }

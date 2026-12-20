@@ -11,18 +11,45 @@ The Career Development Cell serves all RGIPT campuses from its Bengaluru office.
 | Welcome | Institute identity, full-colour photographs of Bengaluru and two actions for employers and students | CDC office reviews the copy and images annually |
 | Quick links | Brochure, Bengaluru placement policy, student coordinators and the CDC directory | Check the PDF size, language, year and scope every time a document changes |
 | Recruiters | How to submit an opening, arrange a talk, interview candidates and confirm offers | Placement officers verify the process, mailbox and any changes to the recruitment channel |
-| Placement outcomes | Bengaluru students eligible and placed, calculated rate, academic year and report link | Placement officer prepares each dated report, chairperson signs off |
+| Placement outcomes | Year selector, chart or table by field, PDF archive and separate Bengaluru snapshot | Placement officer reconciles each report, CDC leadership signs off |
+| Placement highlights | Class of 2027 announcements, including internships with pre-placement offers | CDC staff check the source, wording, consent and poster before adding a slide |
 | Student resources | Policy, registration links, counselling and time-sensitive announcements | CDC staff confirm applicable forms and remove closed notices at expiry |
 | Team | CDC staff and student coordinators, followed by a separate Jais internship directory | CDC office reviews at every change of role or term |
-| Contact | Office mailbox, Bengaluru address and campus map | Institute administration verifies directions and address |
+| Contact | Hiring and student enquiries, leadership inboxes, mobile contact, Bengaluru address and map | Verify shared inboxes and phone labels on each staff change |
+
+## Updating placement reports
+
+Use the [RGIPT placement archive](https://www.rgipt.ac.in/en/page/rgipt-placement-status) for the [season data](apps/web/content/placements.ts). Open the original PDF, verify the campus scope, date and units, and add the newest report first. Preserve the dated source URL and size. Run `npm test` before publishing and check the chart and table against the PDF.
+
+| Season | Public measure | Interpretation |
+| --- | --- | --- |
+| 2026–27 | 114 of 345, as of 12 Dec 2026 | Students who opted for jobs. The report includes 10 off-campus offers. |
+| 2025–26 | 268 of 379, as of 20 Jun 2026 | Eligible students. The report includes 50 off-campus offers. |
+| 2024–25 | 135 of 184, as of 16 Sep 2025 | Eligible students. The [PDF](https://www.rgipt.ac.in/site/writereaddata/siteContent/202509161727502061PlacementData_16-09-2025.pdf) prints 74%. The calculated figure is 73.4%. Keep both visible until RGIPT clarifies. |
+| 2023–24 | 82 placement entries | The 8 Aug 2024 report marks placements as ongoing. |
+| 2022–23 | 97 placement entries | Employer rows summed within each programme. |
+| 2021–22 | 104 placement entries | 43 petroleum, 39 chemical and 22 MBA. Engineering counts include B.Tech and M.Tech. Engineering compensation covers B.Tech only. |
+
+Keep the annual report's Bengaluru-only data separate. The three newer placement reports give programme totals without separate campus counts. Sum related tracks within computer science and IT, electrical and electronics, and chemical engineering. Reconcile both counts with the report totals before calculating the percentage to one decimal place. Count numbered recruiter entries. Keep multiple offers separate, using only the numeric entries when the report omits the total. The older employer tables cannot establish unique students placed or an eligible cohort. Show those totals without a rate.
+
+### What to publish next
+
+1. **Participation and outcomes.** Request campus and institute totals for eligible students, students who opted in, unique students placed and total offers. Add trends when the cutoff date and population match across seasons. Label provisional figures.
+2. **Compensation and role mix.** Request median and middle 50% annual CTC, broad job families and sectors. The current editorial convention omits compensation summaries for groups with fewer than ten placements. Review overlapping groups and totals together so a reader cannot reconstruct a small group's figures by subtraction. Omit individual compensation, employer-level pay, shortlists and offer letters.
+3. **Internships.** Track internship participants, pre-placement offers and acceptances separately. Show a conversion percentage only when both counts refer to the same intern cohort.
+4. **Employer engagement.** Request distinct participating recruiters and returning recruiters, with a documented definition. Obtain clearance for employer testimonials and standalone logos. Keep approved social announcements separate from the statistical data. Never derive hiring totals from poster appearances or link a person's directory record to a hiring outcome.
+
+### Maintaining the gallery
+
+Each entry in [highlights.ts](apps/web/content/highlights.ts) points to a full square JPEG and a 144px WebP thumbnail under `public/images/placements`. Preserve the original artwork. Use an ID that distinguishes two posts from the same employer. Include the substantive text of the announcement in the alternative text. Verify the graduating class separately from programme start dates. Update the class heading when rotating the gallery. Slides change on visitor input only.
 
 ## Pending content for the first release
 
-Keep the scope visible on each campus-specific policy, report and directory. The placement figures currently cover only Bengaluru.
+Keep the scope visible on each campus-specific policy, report and directory.
 
 1. **Placement updates.** The [2024–25 annual report](https://www.rgipt.ac.in/pdf/Annual-Reports/2024-25.pdf#page=421) lists 123 eligible students and 79 placed at Bengaluru on printed page 138. The page calculates 64.2% from these counts. When a newer campus report is approved, update the year, both counts, PDF link, printed page and file size together in `bengaluruReport`. Leave recruiter counts out until Bengaluru figures are confirmed.
 2. **Notices.** Add approved titles, dates and public links to `notices`. Use Indian Standard Time for deadlines. Currently the team must remove expired notices manually. The future CMS should do that automatically.
-3. **Student coordinators.** Update the [Bengaluru roster](apps/web/content/coordinators.ts) each term. Include the name, department code, branch where distinct and RGIPT email. Omit personal contact details. An optional `photo` points to an approved WebP portrait by filename without the extension. The site uses a neutral avatar by default.
+3. **Student coordinators.** Update the [Bengaluru roster](apps/web/content/coordinators.ts) each term. Match approved contacts by institute email. Keep department and branch separate even when they share a name. The CDC confirmed Chemical Engineering for the five blank branch entries. Include only approved phone numbers and RGIPT addresses. Set `photo` to an approved local WebP path such as `students/first-last` without the extension. Omit it for a neutral avatar when identity or photo approval is uncertain.
 4. **Documents.** The brochure linked by the Bengaluru site is labelled 2026–27. It contains material for more than one programme or campus. The Bengaluru placement policy reviewed is labelled 2025–26. Replace the policy link and its visible year together when CDC issues the next document. Check the forms with CDC before promoting them as current.
 5. **Optional additions.** Collect original recruiter testimonials with permissions, department-specific batch profiles and a short FAQ based on enquiries. Add them only when someone is responsible for maintaining them.
 
@@ -31,6 +58,9 @@ Keep the scope visible on each campus-specific policy, report and directory. The
 White is the main page surface. Blue anchors navigation and primary actions. Green marks section labels and orange provides small accents. Preserve the natural colour of the photography and the official emblem. The campus gallery changes only when the visitor operates its controls. The header follows the reader, and the page uses normal scrolling, keyboard navigation and reduced-motion preferences.
 
 ## Sources and approvals
+
+- The current placement gallery uses 11 RGIPT announcements supplied for the Class of 2027. The coordinator roster and public contact clearance were supplied separately. The Chairman's mobile number and the shared vice-chairperson inbox were supplied directly.
+- Student portrait sources include the supplied captioned posters, [AIChE RGIPT](https://www.aichergipt.com/About), the [RGIPT HMEL Quest announcement](https://www.rgipt.ac.in/site/writereaddata/siteContent/20251126153715390138.pdf) and named public profiles for [Samarth V Dwivedi](https://github.com/Samarth21oct) and [Anmol Chandra](https://github.com/anmolchandra04). Use the coordinator groups in the [placement brochure](https://rgipt.ac.in/pdf/CDC/Placement_Brochure_2026-27.pdf#page=23) and the [CSD course structure](https://rgipt.ac.in/site/writereaddata/siteContent/202511171503421624CSD-2023-27.pdf) when maintaining labels.
 
 - [Bengaluru campus](https://www.rgipt.ac.in/en/page/bengaluru), [CDC overview](https://www.rgipt.ac.in/en/page/overview-tp-eib) and [campus map](https://www.rgipt.ac.in/en/page/bengaluru-campus-map).
 - [CDC staff and portraits](https://www.rgipt.ac.in/en/page/cdc-people) and [CDC contact directory](https://www.rgipt.ac.in/en/page/cdc-contact-us). The project roster lists Dr. Arjun Deo and Dr. Karan Malik as vice-chairpersons. Dr. Malik’s vice-chairperson role was supplied separately. The directory lists him for Chemical Engineering among the seven Jais contacts for first- and second-year B.Tech internships. The faculty office lines for [Dr. Srivastava](https://www.rgipt.ac.in/faculty/Faculty/FacultyProfile?Sid=Kr%2F2STObRig%3D) and [Dr. Malik](https://www.rgipt.ac.in/faculty/Faculty/FacultyProfile?Sid=3vxn4llYTC4%3D) come from their faculty profiles. Reconfirm roles with the CDC before publication.

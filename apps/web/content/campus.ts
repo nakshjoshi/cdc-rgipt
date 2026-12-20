@@ -1,5 +1,7 @@
 // RGIPT-wide CDC services are based in Bengaluru. Label campus-specific data at the point of use.
 export const office = "cdc_office@rgipt.ac.in";
+export const chairMailbox = "chairman_cdc@rgipt.ac.in";
+export const viceChairMailbox = "vicechairperson_cdc@rgipt.ac.in";
 export const links = {
   institute: "https://www.rgipt.ac.in/",
   map: "https://www.rgipt.ac.in/en/page/bengaluru-campus-map",
@@ -60,11 +62,9 @@ export type Contact = {
   title?: string;
   email: string;
   alternateEmail?: string;
-  phone?: { label: "Faculty office" | "Mobile"; number: string };
+  phones?: { label: "Faculty office" | "Mobile"; number: string }[];
   photo: string;
 };
-
-const chairMailbox = "chairman_cdc@rgipt.ac.in";
 
 const karanMalik = {
   name: "Dr. Karan Malik",
@@ -75,37 +75,41 @@ const karanMalik = {
 export const staff: Contact[] = [
   {
     name: "Dr. Jaya Srivastava",
-    role: "Chairperson",
+    role: "Chairman, CDC",
     email: "jsrivastava@rgipt.ac.in",
     alternateEmail: chairMailbox,
-    phone: { label: "Faculty office", number: "+91 535 270 4525" },
+    phones: [
+      { label: "Mobile", number: "+91 98114 25547" },
+      { label: "Faculty office", number: "+91 535 270 4525" },
+    ],
     photo: "jaya",
   },
   {
     name: "Dr. Arjun Deo",
     role: "Vice-Chairperson",
     email: "arjund@rgipt.ac.in",
-    alternateEmail: chairMailbox,
-    phone: { label: "Mobile", number: "+91 89295 21609" },
+    alternateEmail: viceChairMailbox,
+    phones: [{ label: "Mobile", number: "+91 89295 21609" }],
     photo: "arjun",
   },
   {
     ...karanMalik,
     role: "Vice-Chairperson",
-    phone: { label: "Faculty office", number: "+91 535 270 4811" },
+    alternateEmail: viceChairMailbox,
+    phones: [{ label: "Faculty office", number: "+91 535 270 4811" }],
   },
   {
     name: "Mr. Anat Shrivastava",
     role: "Training and Placement Officer",
     email: "anats@rgipt.ac.in",
-    phone: { label: "Mobile", number: "+91 90398 12595" },
+    phones: [{ label: "Mobile", number: "+91 90398 12595" }],
     photo: "anat",
   },
   {
     name: "Mr. Vamsi Krishna Dasore",
     role: "CDC Assistant",
     email: "vk.dasore@rgipt.ac.in",
-    phone: { label: "Mobile", number: "+91 86394 91429" },
+    phones: [{ label: "Mobile", number: "+91 86394 91429" }],
     photo: "vamsi",
   },
 ];

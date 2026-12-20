@@ -11,7 +11,10 @@ export function Header() {
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = navigation.map(({ id }) => document.getElementById(id)!);
+    const sections = [
+      ...navigation.map(({ id }) => document.getElementById(id)!),
+      document.getElementById("contact")!,
+    ];
     function update() {
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         setActive("contact");
@@ -20,14 +23,14 @@ export function Header() {
       const current = sections.filter((el) => el.getBoundingClientRect().top <= 125).at(-1);
       setActive(current?.id ?? "home");
     }
-    const desktop = window.matchMedia("(min-width: 991px)");
+    const compact = window.matchMedia("(max-width: 990px), (max-width: 61.875rem)");
     const closeMenu = () => setOpen(false);
-    desktop.addEventListener("change", closeMenu);
+    compact.addEventListener("change", closeMenu);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
-      desktop.removeEventListener("change", closeMenu);
+      compact.removeEventListener("change", closeMenu);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -53,9 +56,10 @@ export function Header() {
           onClick={() => setOpen(false)}
           aria-label="RGIPT Career Development Cell home"
         >
-          <Image src="/images/rgipt.png" width={301} height={332} alt="" />
-          <span>
-            RGIPT<small>Career Development Cell</small>
+          <Image src="/images/rgipt.png" width={301} height={332} alt="" loading="eager" />
+          <span className="brand-name">
+            <strong>RGIPT</strong>
+            <span>Career Development Cell</span>
           </span>
         </a>
         <button
@@ -86,7 +90,7 @@ export function Header() {
           aria-current={active === "contact" ? "location" : undefined}
           onClick={() => setOpen(false)}
         >
-          <Mail size={16} /> <span>Contact us</span>
+          <Mail size={17} /> <span>Contact us</span>
         </a>
       </div>
     </header>
