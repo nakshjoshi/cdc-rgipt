@@ -2,6 +2,10 @@
 
 The CDC serves all RGIPT campuses from Bengaluru. The public website is a read-only, vertically scrolling Next.js page. It uses TypeScript, React, Lucide icons, local DM Sans files and plain CSS. The current data lives in the project. No database, account, external font service or API key is needed to run it.
 
+## CMS preview through Phase 4
+
+The private editor, approval worker, S3-compatible storage, independent withdrawal control and read-only preview run separately from this site. Follow the [local CMS guide](project-context/implementation.md) to start them and run the integration checks. The [project archive](project-context/README.md) contains the agreed requirements and implementation roadmap.
+
 ## Run
 
 Use a current Node.js 22 LTS patch release or newer with npm. From the repository root, run

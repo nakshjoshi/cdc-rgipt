@@ -1,5 +1,5 @@
 import { storeRelease } from "../packages/delivery/index.ts";
-import { mkdir } from "node:fs/promises";
+import { mkdir, access } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
@@ -44,5 +44,14 @@ export async function fixture(dir) {
     ],
   });
 }
-if (import.meta.url === pathToFileURL(process.argv[1]).href)
-  await fixture(resolve(process.env.CDC_ROOT || ".cdc-preview"));
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const dir = resolve(process.env.CDC_ROOT || ".cdc-preview");
+  try {
+    await access(join(dir, "active.json"));
+    await mkdir(join(dir, "restored"), { recursive: true, mode: 0o700 });
+    console.log("Keeping the existing preview and its withdrawals.");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    await fixture(dir);
+  }
+}

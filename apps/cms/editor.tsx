@@ -17,10 +17,7 @@ function act(item: Draft, action: string, fields: object = {}) {
     ...fields,
   });
 }
-const sections: Record<string, string> = {
-  notices: "Workshop notice",
-  contact: "Recruiter inbox",
-};
+import { RecordFields, sections, Impact } from "./records";
 const title = (row: Draft) =>
   row.data.title || row.data.name || row.data.company || row.key;
 export function Editor({
@@ -35,10 +32,11 @@ export function Editor({
   const available = Object.keys(sections).filter(
     (k) =>
       actor.role !== "student" ||
-      (actor.sections.includes(k) && k !== "contact"),
+      (actor.sections.includes(k) && !["contact", "people"].includes(k)),
   );
   const [section, choose] = useState(item?.section || available[0]);
   const data = item?.data || {};
+  const [record, setRecord] = useState(item?.key || "");
   const editing = item && item.state !== "published";
   if (!section) return <article>No editable sections are assigned.</article>;
   return (
@@ -64,6 +62,11 @@ export function Editor({
             );
             for (const name of ["deadline", "expires"])
               if (fields[name]) fields[name] = time(String(fields[name]));
+            if (section === "documents") fields.uses = f.getAll("uses");
+            if (fields.retire) {
+              for (const k of Object.keys(fields)) delete fields[k];
+              fields.retire = true;
+            }
             if (editing) await act(item, "edit", { data: fields });
             else
               await api("changes", {
@@ -91,6 +94,7 @@ export function Editor({
               <input
                 required
                 name="key"
+                onChange={(e) => setRecord(e.target.value)}
                 maxLength={80}
                 pattern="[a-z0-9][a-z0-9_\-]*"
                 placeholder="e.g. interview-workshop"
@@ -98,56 +102,68 @@ export function Editor({
             </label>
           </>
         )}
-        <label>
-          Title
-          <input name="title" defaultValue={data.title} required />
-        </label>
-        {section === "notices" ? (
+        {["notices", "contact"].includes(section) ? (
           <>
             <label>
-              Details
-              <textarea name="body" defaultValue={data.body} />
+              Title
+              <input name="title" defaultValue={data.title} required />
             </label>
-            <label>
-              Registration or information link
-              <input
-                type="url"
-                name="href"
-                defaultValue={data.href}
-                required
-                placeholder="https://…"
-              />
-            </label>
-            <div className="columns">
+            {section === "notices" ? (
+              <>
+                <label>
+                  Details
+                  <textarea name="body" defaultValue={data.body} />
+                </label>
+                <label>
+                  Registration or information link
+                  <input
+                    type="url"
+                    name="href"
+                    defaultValue={data.href}
+                    required
+                    placeholder="https://…"
+                  />
+                </label>
+                <div className="columns">
+                  <label>
+                    Registration deadline (IST, optional)
+                    <input
+                      type="datetime-local"
+                      name="deadline"
+                      defaultValue={local(data.deadline)}
+                    />
+                  </label>
+                  <label>
+                    Remove notice on (IST)
+                    <input
+                      type="datetime-local"
+                      name="expires"
+                      required
+                      defaultValue={local(data.expires)}
+                    />
+                  </label>
+                </div>
+              </>
+            ) : (
               <label>
-                Registration deadline (IST, optional)
+                Inbox address
                 <input
-                  type="datetime-local"
-                  name="deadline"
-                  defaultValue={local(data.deadline)}
-                />
-              </label>
-              <label>
-                Remove notice on (IST)
-                <input
-                  type="datetime-local"
-                  name="expires"
+                  name="email"
+                  type="email"
+                  defaultValue={data.email}
                   required
-                  defaultValue={local(data.expires)}
                 />
               </label>
-            </div>
+            )}
           </>
         ) : (
-          <label>
-            Inbox address
-            <input
-              name="email"
-              type="email"
-              defaultValue={data.email}
-              required
-            />
-          </label>
+          <RecordFields
+            section={section}
+            data={data}
+            record={record}
+            key={section}
+            canRetire={!!item}
+          />
         )}
         <button>Save draft</button>
       </form>
@@ -173,6 +189,7 @@ function Review({ actor, item, run }: { actor: Actor; item: Draft; run: Run }) {
         Record <b>{item.key}</b> ·{" "}
         {routine ? "CDC staff review" : "Leadership approval required"}
       </p>
+      <Impact item={item} actor={actor} run={run} />
       {item.comment && (
         <p className="note">Reviewer feedback · {item.comment}</p>
       )}
@@ -197,28 +214,40 @@ function Review({ actor, item, run }: { actor: Actor; item: Draft; run: Run }) {
           ...new Set([...Object.keys(previous), ...Object.keys(item.data)]),
         ].map((k) => (
           <div key={k}>
-            <small>{k}</small>
+            <small>
+              {{
+                asset: "File version",
+                alt: "Image description",
+                phoneMode: "Phone visibility",
+                emailMode: "Email visibility",
+                portraitMode: "Portrait visibility",
+                uses: "Locations",
+              }[k] || k}
+            </small>
             {previous[k] && previous[k] !== item.data[k] && (
               <del>{String(previous[k])}</del>
             )}
             <div>
               {["expires", "deadline"].includes(k) && item.data[k]
                 ? date(item.data[k])
-                : String(item.data[k] ?? "Removed")}
+                : k === "asset"
+                  ? String(item.data[k] || "Removed").slice(0, 8)
+                  : String(item.data[k] ?? "Removed")}
             </div>
           </div>
         ))}
       </div>
       <div className="actions">
-        {!["rejected", "superseded"].includes(item.state) && (
-          <button className="plain" onClick={() => edit(!editing)}>
-            {editing
-              ? "Close editor"
-              : item.state === "published"
-                ? "Create revision"
-                : "Edit draft"}
-          </button>
-        )}
+        {!["rejected", "superseded"].includes(item.state) &&
+          (item.state !== "published" || item.current) && (
+            <button className="plain" onClick={() => edit(!editing)}>
+              {editing
+                ? "Close editor"
+                : item.state === "published"
+                  ? "Create revision"
+                  : "Edit draft"}
+            </button>
+          )}
         {["draft", "returned"].includes(item.state) && (
           <button onClick={() => send("submit", {}, "Submitted for review.")}>
             Submit for review
@@ -349,7 +378,16 @@ export function Queue({
   const visible = rows.filter(
     (r) =>
       (filter === "All" || filter === r.state) &&
-      [r.section, r.key, title(r), r.author]
+      [
+        r.section,
+        r.key,
+        title(r),
+        r.author,
+        r.data.department,
+        r.data.branch,
+        r.data.role,
+        r.data.person,
+      ]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -415,7 +453,11 @@ export function Queue({
                   {item.author} · {date(item.updated)}
                 </small>
               </div>
-              <span>{item.state}</span>
+              <span>
+                {item.state === "published" && !item.current
+                  ? "replaced"
+                  : item.state}
+              </span>
             </summary>
             <Review actor={actor} item={item} run={run} />
           </details>

@@ -2,6 +2,8 @@
 
 The CDC works across RGIPT campuses from its Bengaluru office. This repository began as a single Next.js site, now under CDC review. Keep the live version available during the migration. The approved direction is a separately authenticated editor, published snapshots and independent withdrawals. The production host remains undecided.
 
+**Implementation checkpoint** · [Run, inspect and test Phases 1–4](implementation.md). The original site under review is still separate. The requested stopping point is Phase 4.
+
 ## Start here
 
 1. [Product requirements](plans/product.md) records publishing authority, timing, retention, privacy and handover. A material edit outside a named approval category goes to leadership.

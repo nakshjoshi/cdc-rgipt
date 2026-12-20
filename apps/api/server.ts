@@ -1,3 +1,6 @@
+import { draftInput } from "./content.ts";
+import { directoryRoutes } from "./routes.ts";
+import { assets } from "./assets.ts";
 import express, {
   type Request,
   type Response,
@@ -93,13 +96,18 @@ export function createApp(pool: DB, dir: string, origin: string) {
   api.get("/work", async (_, res) => {
     const a: Actor = res.locals.actor;
     const result = await pool.query(
-      `select c.*,r.data,j.due,j.mode,l.activated,l.verified,case when $1 then old.data else null end as previous
+      `select c.*,r.data,exists(select 1 from published latest where latest.change_id=c.id) as current,cl.checked_at,case when $1 then cl.reference end clearance,j.due,j.mode,l.activated,l.verified,case when $1 then old.data else null end as previous
  from changes c join revisions r on r.change_id=c.id and r.version=c.version
- left join jobs j on j.change_id=c.id and j.schedule=c.schedule
+ left join clearances cl on cl.change_id=c.id and cl.version=c.version left join jobs j on j.change_id=c.id and j.schedule=c.schedule
  left join releases l on l.id=j.id
  left join changes b on b.id=c.base_id left join revisions old on old.change_id=b.id and old.version=b.version where ($1::boolean or (c.author=$2 and c.section=any($3))) order by c.updated desc`,
       [a.role !== "student", a.username, a.sections],
     );
+    if (a.role === "student")
+      for (const row of result.rows) {
+        delete row.dependencies;
+        delete row.clearance;
+      }
     res.json(result.rows);
   });
   api.get("/users", async (_, res) => {
@@ -144,9 +152,19 @@ export function createApp(pool: DB, dir: string, origin: string) {
   api.post("/changes", async (req, res) => {
     const a: Actor = res.locals.actor;
     const { section, key, data } = z
-      .object({ section: id, key: id, data: z.record(z.string(), z.unknown()) })
+      .object({ section: id, key: id, data: draftInput })
       .parse(req.body);
     checkSection(a, section);
+    z.enum([
+      "notices",
+      "people",
+      "team",
+      "jais",
+      "coordinators",
+      "contact",
+      "posts",
+      "documents",
+    ]).parse(section);
     const item = await transaction(pool, async (db) => {
       const {
         rows: [change],
@@ -163,6 +181,8 @@ export function createApp(pool: DB, dir: string, origin: string) {
     });
     res.status(201).json(item);
   });
+  assets(api, pool);
+  directoryRoutes(api, pool, dir);
   workflow(api, pool, dir);
   api.use((req, res) => {
     if (res.locals.actor.role === "student" && req.method !== "GET")

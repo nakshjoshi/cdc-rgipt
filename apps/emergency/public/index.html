@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGIPT CDC · Withdrawal control</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <strong>RGIPT / Career Development Cell</strong>
+      <h1>Emergency withdrawal</h1>
+      <p>
+        Remove an item or contact field from the public site. Only leadership
+        can restore it in the CMS.
+      </p>
+      <form id="login">
+        <label
+          >Operator ID<input
+            name="user"
+            required
+            autocomplete="username" /></label
+        ><label
+          >Independent password<input
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password" /></label
+        ><button>Check access</button>
+      </form>
+      <form id="control" hidden>
+        <label>Item or field<select required></select></label><output></output
+        ><label
+          >Reason for withdrawal<input
+            name="reason"
+            maxlength="240"
+            required
+            placeholder="Leave out personal details" /></label
+        ><label
+          ><input type="checkbox" required /> I have checked the target and
+          affected links.</label
+        ><button class="danger">Withdraw immediately</button
+        ><button type="button" id="exit">Sign out</button>
+      </form>
+      <p role="status"></p>
+      <h2 hidden>Active withdrawals</h2>
+      <ul></ul>
+    </main>
+  </body>
+</html>

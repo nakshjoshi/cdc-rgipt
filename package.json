@@ -15,18 +15,22 @@
     "preview": "npm run dev -w @cdc/preview",
     "withdraw": "node --experimental-strip-types scripts/withdraw.mjs",
     "setup": "node scripts/setup.mjs",
-    "db": "docker compose --env-file .cdc-dev/local.env up -d --wait db",
+    "db": "docker compose --env-file .cdc-dev/local.env up -d --wait db storage",
     "cms": "node --env-file=.cdc-dev/local.env --experimental-strip-types apps/api/start.ts",
-    "test:api": "node --env-file=.cdc-dev/local.env --experimental-strip-types --test --test-concurrency=1 tests/access.mjs tests/publication.mjs",
+    "test:api": "node --env-file=.cdc-dev/local.env --experimental-strip-types --test --test-concurrency=1 tests/access.mjs tests/publication.mjs tests/people.mjs",
     "build:cms": "npm run build -w @cdc/cms",
     "build:preview": "npm run build -w @cdc/preview",
     "worker": "node --env-file=.cdc-dev/local.env --experimental-strip-types apps/api/run-worker.ts",
-    "test:live": "node --env-file=.cdc-dev/local.env --experimental-strip-types --test --test-concurrency=1 tests/live.mjs"
+    "test:live": "node --env-file=.cdc-dev/local.env --experimental-strip-types --test --test-concurrency=1 tests/live.mjs tests/media.mjs tests/emergency.mjs",
+    "workspace": "npm run setup && npm run db && npm run fixture && npm run build:cms && npm run build:preview && node scripts/local.mjs",
+    "emergency": "node --experimental-strip-types apps/emergency/start.ts",
+    "test:browser": "node --env-file=.cdc-dev/local.env --experimental-strip-types --test tests/browser.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "playwright": "^1.62.1",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6"
   }

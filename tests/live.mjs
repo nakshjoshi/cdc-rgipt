@@ -56,3 +56,51 @@ test("reviewed notice appears on an already running Next server without a rebuil
     "Approval to verified HTML and JSON " + Math.round(elapsed) + " ms locally",
   );
 });
+
+import { workspace } from "./helpers.mjs";
+import { withdraw } from "@cdc/delivery";
+test("visibility changes survive alternate responses and do not promote the remaining officer's phone", async (t) => {
+  const { root, release } = await workspace(t);
+  const origin = await preview(t, root);
+  const responses = async () =>
+    Promise.all(
+      [["/"], ["/", { RSC: "1" }], ["/release"]].map(async ([path, headers]) =>
+        (await fetch(origin + path, { headers })).text(),
+      ),
+    );
+  await release("people", "faculty", {
+    name: "Faculty Alpha",
+    email: "faculty@example.org",
+    phone: "+91 9000000002",
+  });
+  await release("people", "second", {
+    name: "Faculty Beta",
+    phone: "+91 9000000003",
+  });
+  const assignment = {
+    campus: "Bengaluru",
+    role: "Vice-Chairperson",
+    mailbox: "office@example.org",
+  };
+  await release("team", "primary", { ...assignment, person: "faculty" });
+  await release("team", "secondary", {
+    ...assignment,
+    person: "second",
+    phoneMode: "show",
+  });
+  for (const page of await responses()) {
+    assert.doesNotMatch(page, /9000000002/);
+    assert.match(page, /9000000003/);
+  }
+  await withdraw(root, "people", "second", "phone");
+  for (const page of await responses()) {
+    assert.doesNotMatch(page, /900000000[23]/);
+    assert.match(page, /Faculty Beta/);
+  }
+  await release("team", "secondary", { retire: true });
+  for (const page of await responses()) {
+    assert.doesNotMatch(page, /900000000[23]|Faculty Beta/);
+    assert.match(page, /Faculty Alpha/);
+    assert.match(page, /office@example.org/);
+  }
+});

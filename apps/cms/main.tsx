@@ -1,3 +1,5 @@
+import { LibraryProvider, FileLibrary, Restrictions } from "./records";
+import { Files, ShieldAlert } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -177,6 +179,10 @@ function App() {
         <nav>
           {Object.entries({
             Content: FolderOpen,
+            Files,
+            ...(["leadership", "admin"].includes(actor.role)
+              ? { Withdrawals: ShieldAlert }
+              : {}),
             ...(!student ? { Activity: History } : {}),
             ...(admin ? { Access: UsersRound } : {}),
           }).map(([name, Icon]) => (
@@ -218,43 +224,57 @@ function App() {
             <small>Private workspace</small>
             <h1>{tab}</h1>
           </div>
-          <button onClick={() => show("New draft")}>
-            <Plus size={18} />
-            New draft
-          </button>
+          {tab !== "New draft" && (
+            <button
+              onClick={() => {
+                notice("");
+                fail("");
+                show("New draft");
+              }}
+            >
+              <Plus size={18} />
+              New draft
+            </button>
+          )}
         </header>
         {alert}
-        {tab === "Access" ? (
-          <Access run={run} revision={revision} />
-        ) : tab === "Activity" ? (
-          <article>
-            {events.map((e) => (
-              <div className="row" key={e.id}>
-                <strong>
-                  {e.actor} · {e.action} · {e.target}
-                </strong>
-                <small>{date(e.created)}</small>
-              </div>
-            ))}
-          </article>
-        ) : tab === "New draft" ? (
-          <Editor
-            actor={actor}
-            run={(fn, m) =>
-              run(async () => {
-                await fn();
-                show("Content");
-              }, m)
-            }
-          />
-        ) : (
-          <Queue
-            rows={rows}
-            actor={actor}
-            run={run}
-            refresh={() => refresh((r) => r + 1)}
-          />
-        )}
+        <LibraryProvider actor={actor} revision={revision}>
+          {tab === "Files" ? (
+            <FileLibrary run={run} actor={actor} />
+          ) : tab === "Withdrawals" ? (
+            <Restrictions actor={actor} run={run} revision={revision} />
+          ) : tab === "Access" ? (
+            <Access run={run} revision={revision} />
+          ) : tab === "Activity" ? (
+            <article>
+              {events.map((e) => (
+                <div className="row" key={e.id}>
+                  <strong>
+                    {e.actor} · {e.action} · {e.target}
+                  </strong>
+                  <small>{date(e.created)}</small>
+                </div>
+              ))}
+            </article>
+          ) : tab === "New draft" ? (
+            <Editor
+              actor={actor}
+              run={(fn, m) =>
+                run(async () => {
+                  await fn();
+                  show("Content");
+                }, m)
+              }
+            />
+          ) : (
+            <Queue
+              rows={rows}
+              actor={actor}
+              run={run}
+              refresh={() => refresh((r) => r + 1)}
+            />
+          )}
+        </LibraryProvider>{" "}
       </main>
     </div>
   );

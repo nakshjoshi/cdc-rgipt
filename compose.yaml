@@ -14,5 +14,14 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
+  storage:
+    image: chrislusf/seaweedfs:3.97
+    command: server -dir=/data -s3 -s3.config=/etc/cdc.json -ip=storage -ip.bind=0.0.0.0 -volume.max=4
+    ports:
+      - "127.0.0.1:58338:8333"
+    volumes:
+      - cdc_objects:/data
+      - ./.cdc-dev/storage.json:/etc/cdc.json:ro
 volumes:
+  cdc_objects:
   cdc_db:

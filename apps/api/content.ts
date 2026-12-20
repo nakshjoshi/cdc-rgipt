@@ -1,3 +1,28 @@
+import { z } from "zod";
+export const draftInput = z
+  .record(
+    z.string().max(60),
+    z.union([
+      z.string().max(5000),
+      z.boolean(),
+      z.array(z.string().max(120)).max(12),
+    ]),
+  )
+  .superRefine((data, ctx) => {
+    for (const [key, value] of Object.entries(data)) {
+      if (
+        (key === "uses" && !Array.isArray(value)) ||
+        (key === "retire" && typeof value !== "boolean") ||
+        (!["uses", "retire"].includes(key) && typeof value !== "string")
+      )
+        ctx.addIssue({
+          code: "custom",
+          message: "Invalid field type",
+          path: [key],
+        });
+    }
+  });
+import { validateDirectory, projectDirectory } from "./directory.ts";
 import { inbox, notice, type Release } from "@cdc/delivery";
 import { Problem } from "./policy.ts";
 import type { Client } from "./db.ts";
@@ -26,13 +51,14 @@ export function validate(item: Item, at: Date) {
     inbox.omit({ id: true }).parse(data);
     return;
   }
-  throw new Problem(422, "This content type is not available.");
+  validateDirectory(item, at);
 }
 export async function project(
   db: Client,
   root: string,
   release: Release,
-  item: Item,
+  item: Item & { id: number; version: number },
+  at: Date,
 ) {
   const { section, key, data } = item;
   if (section === "notices")
@@ -45,5 +71,5 @@ export async function project(
       inbox.parse({ ...data, id: key }),
       ...release.inboxes.filter((n) => n.id !== key),
     ];
-  else throw new Problem(422, "Invalid section.");
+  else await projectDirectory(db, root, release, item, at);
 }

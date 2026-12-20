@@ -21,7 +21,10 @@ export type Draft = {
   due?: string;
   verified?: string;
   activated?: string;
+  current?: boolean;
   reviewer?: string;
+  checked_at?: string;
+  clearance?: string;
 };
 export const date = (iso: string) =>
   new Date(iso).toLocaleString("en-IN", {

@@ -92,22 +92,92 @@ export default function View({ initial }: { initial: Release | null }) {
                   />
                 </a>
                 <h3>{p.company}</h3>
-                <p>{p.programme}</p>
+                <p>
+                  {[p.programme, p.cohort, p.category]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+                {p.caption && <p>{p.caption}</p>}
                 <a href={"/media/" + p.thumb}>Thumbnail</a>
               </article>
             ))}
           </div>
         </section>
       )}
-      {data.contacts.map((c) => (
-        <section key={c.id}>
-          <h3>{c.name}</h3>
-          {c.email && <a href={"mailto:" + c.email}>{c.email}</a>}
-          {c.phone && (
-            <a href={"tel:" + c.phone.replaceAll(" ", "")}>{c.phone}</a>
-          )}
-        </section>
-      ))}
+
+      {(["quick-links", "students"] as const).map((use) => {
+        const docs = data.documents.filter((d) => d.uses.includes(use));
+        return (
+          docs.length > 0 && (
+            <section key={use}>
+              <h2>
+                {use === "students" ? "Student resources" : "Quick links"}
+              </h2>
+              {docs.map((d) => (
+                <article className="doc" key={d.id}>
+                  <div>
+                    <a href={"/media/" + d.file}>{d.title} · PDF</a>
+                    <small>
+                      {d.campus} · {d.year}
+                    </small>
+                  </div>
+                  <a href={d.source}>Official source ↗</a>
+                </article>
+              ))}
+            </section>
+          )
+        );
+      })}
+      {(["team", "coordinators", "jais"] as const).map((group) => {
+        const rows = data.contacts.filter(
+          (c) => (c.section || "team") === group,
+        );
+        return (
+          rows.length > 0 && (
+            <section key={group}>
+              <h2>
+                {
+                  {
+                    team: "CDC team",
+                    coordinators: "Student coordinators",
+                    jais: "Jais internships",
+                  }[group]
+                }
+              </h2>
+              <div className="directory-cards">
+                {rows.map((c) => (
+                  <article key={c.id}>
+                    {c.portrait && (
+                      <img
+                        width={84}
+                        height={84}
+                        src={"/media/" + c.portrait}
+                        alt={c.alt}
+                      />
+                    )}
+                    <h3>{c.name}</h3>
+                    <p>{[c.role, c.campus].filter(Boolean).join(" · ")}</p>
+                    <p>
+                      {[c.department, c.branch]
+                        .filter((v, i, all) => v && all.indexOf(v) === i)
+                        .join(" / ")}
+                    </p>
+                    {c.mailbox && (
+                      <a href={"mailto:" + c.mailbox}>{c.mailbox}</a>
+                    )}
+                    {c.email && <a href={"mailto:" + c.email}>{c.email}</a>}
+                    {c.phone && (
+                      <a href={"tel:" + c.phone.replaceAll(" ", "")}>
+                        {c.phone}
+                      </a>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )
+        );
+      })}
     </main>
   );
 }

@@ -346,3 +346,51 @@ del {
     padding: 10px;
   }
 }
+
+.asset {
+  margin: 16px 0;
+}
+.asset img,
+.review img {
+  border-radius: 10px;
+  max-width: 100%;
+}
+.asset p {
+  margin: 12px 0 0;
+}
+fieldset {
+  border-radius: 12px;
+  border: 1px solid #d3deef;
+}
+.review form {
+  margin: 15px 0 25px;
+}
+input[type="file"] {
+  font-size: 14px;
+}
+aside {
+  overflow-y: auto;
+}
+label,
+fieldset,
+form,
+select {
+  min-width: 0;
+}
+.review a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .brand small {
+    font-size: 11px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand img {
+    width: 36px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+}

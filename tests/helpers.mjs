@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdtemp } from "node:fs/promises";
@@ -29,6 +30,7 @@ export async function init() {
   await once(server, "listening");
   return {
     pool,
+    password,
     root,
     request: (path, options) =>
       fetch(
@@ -96,4 +98,55 @@ export async function preview(t, root, port = 3198) {
     });
   });
   return origin;
+}
+
+import { publishDue } from "../apps/api/worker.ts";
+export async function workspace(t) {
+  const ctx = await init();
+  t.after(ctx.close);
+  const { request, pool, root } = ctx;
+  const [staff, lead, admin, student] = await Promise.all(
+    ["staff", "leadership", "admin", "student"].map((r) => login(request, r)),
+  );
+  const call = async (actor, path, data, status = 200) => {
+    const r = await api(request, actor, path, data);
+    const result = await r.json();
+    assert.equal(r.status, status, path + " " + JSON.stringify(result.error));
+    return result;
+  };
+  async function draft(section, key, data, actor = staff) {
+    const { id } = await call(actor, "/changes", { section, key, data }, 201);
+    return "/changes/" + id + "/";
+  }
+  async function release(section, key, data, activate = true) {
+    const path = await draft(section, key, data);
+    if (["team", "coordinators", "jais"].includes(section) && !data.retire)
+      await call(staff, path + "clearance", {
+        version: 1,
+        reference: "CDC-private-check",
+      });
+    await call(staff, path + "submit", { version: 1 });
+    await call(
+      staff,
+      path + "review",
+      { version: 1, decision: "approve" },
+      403,
+    );
+    await call(lead, path + "review", {
+      version: 1,
+      decision: "approve",
+      immediate: true,
+    });
+    if (activate) {
+      assert.equal(await publishDue(pool, root), true);
+      assert.equal(
+        (await call(staff, "/work")).find(
+          (c) => path === "/changes/" + c.id + "/",
+        ).state,
+        "published",
+      );
+    }
+    return path;
+  }
+  return { ...ctx, call, draft, release, staff, lead, admin, student };
 }

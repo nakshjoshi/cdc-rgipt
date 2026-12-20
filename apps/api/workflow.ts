@@ -1,9 +1,10 @@
+import { checkDependencies } from "./directory.ts";
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { Router } from "express";
 import { audit, transaction, type DB, type Client } from "./db.ts";
 import { checkSection, requireRole, Problem, type Actor } from "./policy.ts";
-import { routine, validate, type Item } from "./content.ts";
+import { draftInput, routine, validate, type Item } from "./content.ts";
 import { readSnapshot } from "@cdc/delivery";
 type Change = Item & {
   id: number;
@@ -22,7 +23,7 @@ const conflict = (
 const input = z.strictObject({
   version: z.int().positive(),
   schedule: z.int().nonnegative().optional(),
-  data: z.record(z.string(), z.unknown()).optional(),
+  data: draftInput.optional(),
   decision: z.enum(["approve", "reject", "return"]).optional(),
   comment: z.string().trim().max(1000).optional(),
   earliest: z.iso.datetime().optional(),
@@ -105,7 +106,7 @@ export function workflow(api: Router, pool: DB, root: string) {
         comment = args.comment || null,
         job: string | null = null;
       if (action === "edit") {
-        const data = z.record(z.string(), z.unknown()).parse(args.data);
+        const data = draftInput.parse(args.data);
         version++;
         state = "draft";
         earliest = null;
@@ -117,6 +118,7 @@ export function workflow(api: Router, pool: DB, root: string) {
       } else if (action === "submit") {
         if (!["draft", "returned"].includes(c.state)) conflict();
         validate(c, now);
+        await checkDependencies(db, c, now, true);
         state = "review";
       } else if (action === "review") {
         if (c.state !== "review") conflict();
@@ -137,6 +139,7 @@ export function workflow(api: Router, pool: DB, root: string) {
         if (state === "approved") {
           earliest = args.earliest ? new Date(args.earliest) : now;
           validate(c, earliest > now ? earliest : now);
+          await checkDependencies(db, c, earliest > now ? earliest : now);
           await db.query("update changes set reviewer=$2 where id=$1", [
             id,
             actor.username,
@@ -174,6 +177,7 @@ export function workflow(api: Router, pool: DB, root: string) {
         if (args.at && due < now)
           throw new Problem(422, "Select a future time in IST.");
         validate(c, due);
+        await checkDependencies(db, c, due);
         state = "scheduled";
         job = randomUUID();
         await db.query(
