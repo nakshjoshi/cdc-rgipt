@@ -11,8 +11,8 @@
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: #eef3fb;
-  color: #839abb;
+  background: var(--subtle);
+  color: var(--muted);
 }
 .portrait img { object-fit: cover; object-position: center 23% }
 .portrait:after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #0c204212 }
@@ -56,12 +56,13 @@
 .student-directory { border-top: 1px solid var(--line); padding-top: 44px }
 .student-directory h3 { font-size: clamp(1.55rem, 2.15vw, 2rem); letter-spacing: -.04em; text-wrap: balance }
 .directory-search {
+  background: var(--surface);
   display: flex;
   align-items: center;
   gap: 10px;
   width: min(100%, 330px);
   padding: 0 0 0 15px;
-  border: 1px solid #c9d5e5;
+  border: 1px solid var(--border);
   border-radius: 12px;
   color: var(--text);
 }
@@ -77,7 +78,7 @@
   color: var(--ink);
   background: transparent;
 }
-.directory-search input::placeholder { color: #5d6f89; opacity: 1 }
+.directory-search input::placeholder { color: var(--text); opacity: 1 }
 .directory-search input::-webkit-search-cancel-button { display: none }
 .directory-search button { flex: none; width: 44px; height: 44px; color: var(--blue) }
 .directory-layout {
@@ -103,7 +104,7 @@
   border-radius: 12px;
   font-weight: 560;
   line-height: 1.4;
-  color: #344761;
+  color: var(--label);
   font-size: .96rem;
   letter-spacing: -.01em;
   text-wrap: balance;
@@ -112,7 +113,7 @@
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: #f1f5fa;
+  background: var(--subtle);
   flex: none;
   font-size: .85rem;
   font-weight: 640;
@@ -120,9 +121,9 @@
   height: 27px;
   font-variant-numeric: tabular-nums;
 }
-.directory-filters button:hover { color: var(--blue); background: #f7faff }
-.directory-filters [aria-pressed="true"] { color: var(--blue); background: #edf4ff; font-weight: 660 }
-.directory-filters [aria-pressed="true"] span { background: var(--blue); color: white }
+.directory-filters button:hover { color: var(--blue); background: var(--mist) }
+.directory-filters [aria-pressed="true"] { color: var(--blue); background: var(--selected); font-weight: 660 }
+.directory-filters [aria-pressed="true"] span { background: var(--action); color: white }
 .department-select { display: none }
 .student-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px }
 .student-list li {
@@ -134,13 +135,13 @@
   padding: clamp(16px, 1.45vw, 24px) clamp(16px, 1.45vw, 24px) 11px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: white;
+  background: var(--surface);
 }
-.student-list li:focus-within { border-color: #95b5ed }
+.student-list li:focus-within { border-color: var(--blue-border) }
 .coordinator-heading { display: flex; align-items: center; gap: 16px; flex: 1 }
 .student-list strong { font-size: 1.12rem }
 .branch { display: block; margin-top: 4px; font-size: .91rem; line-height: 1.38; color: var(--text); text-wrap: balance }
-.coordinator-links { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #e6ebf3 }
+.coordinator-links { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line) }
 .student-list a { display: flex; align-items: center; width: fit-content; min-height: 36px; color: var(--blue); font-size: .9rem; font-weight: 550; gap: 8px; overflow-wrap: anywhere }
 .student-list a[href^="tel"] { font-variant-numeric: tabular-nums; color: var(--ink) }
 .student-list a svg { color: var(--blue) }
@@ -173,8 +174,8 @@
     font: inherit;
     font-weight: 560;
     font-size: 1rem;
-    background: white;
-    border: 1px solid #c9d5e5;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 10px 36px 10px 16px;
     height: 48px;
@@ -192,18 +193,18 @@
   --portrait-size: 80px;
   flex: 1;
   display: grid;
-  background: white;
+  background: var(--surface);
   border-radius: 20px;
-  border: 1px solid #dfe7f5;
+  border: 1px solid var(--line);
   padding: 0 clamp(20px, 2.5vw, 40px);
 }
 .committee li { padding-block: 24px; align-items: center; gap: 20px }
 .committee li+li { border-top: 1px solid var(--line) }
 .committee .position { display: block; font-size: .8rem; font-weight: 680; color: var(--green); margin-bottom: 6px }
 .committee strong { font-size: 1.16rem }
-.department-list { border-block: 1px solid #d4dfef }
+.department-list { border-block: 1px solid var(--line) }
 .department-list li { align-items: center; padding-block: 15px }
-.department-list li+li { border-top: 1px solid #d4dfef }
+.department-list li+li { border-top: 1px solid var(--line) }
 .department-list .person-email { margin-left: auto }
 .directory .person-email span { overflow-wrap: anywhere }
 
@@ -251,7 +252,7 @@
   .directory li { column-gap: 13px }
   .directory strong { font-size: 1rem }
   .directory p { font-size: .88rem }
-  .department-list .person-email { justify-content: center; flex: none; width: 44px; border-radius: 50%; background: white; border: 1px solid var(--line) }
+  .department-list .person-email { justify-content: center; flex: none; width: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line) }
   .department-list .person-email span { display: none }
 }
 @media (max-width: 380px) {

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Mail, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "../content/campus";
+import { ThemeToggle } from "./theme-toggle";
 
 const sectionIds = [...navigation.map(({ id }) => id), "contact"];
 
@@ -128,6 +129,7 @@ export function Header() {
               {title}
             </a>
           ))}
+          <ThemeToggle />
         </nav>
         <a
           href="#contact"

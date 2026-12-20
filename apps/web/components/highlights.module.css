@@ -34,36 +34,36 @@
 .toolbar { margin-top: 15px }
 .toolbar > :last-child { font-size: .94rem }
 .controls { gap: 18px; font-size: .94rem; font-variant-numeric: tabular-nums; font-weight: 650; white-space: nowrap }
-.controls span span { font-weight: 400; color: #637896; margin-inline: 3px }
+.controls span span { font-weight: 400; color: var(--muted); margin-inline: 3px }
 .controls button, .viewerHeader button {
   display: grid;
   place-items: center;
   border-radius: 50%;
   width: 46px;
   height: 46px;
-  background: white;
+  background: var(--control);
   color: var(--ink);
-  border: 1px solid #c9d8ed;
+  border: 1px solid var(--border);
 }
-.controls button:hover, .viewerHeader button:hover { background: var(--blue); color: white; border-color: var(--blue) }
+.controls button:hover, .viewerHeader button:hover { background: var(--action); color: white; border-color: var(--action) }
 .thumbs {
   position: relative;
   align-self: start;
   display: grid;
   grid-template-columns: repeat(6, minmax(0,1fr));
   gap: clamp(6px, .65vw, 10px);
-  border-top: 1px solid #d6e1f1;
+  border-top: 1px solid var(--line);
   padding-top: 20px;
 }
 .thumbs button { border: 2px solid transparent; border-radius: 10px; padding: 3px }
-.thumbs button:hover { border-color: #abc1f2 }
-.thumbs button[aria-current] { border-color: var(--blue); background: white }
+.thumbs button:hover { border-color: var(--blue-border) }
+.thumbs button[aria-current] { border-color: var(--blue); background: var(--surface) }
 .thumbs img { width: 100%; height: auto; border-radius: 5px; box-shadow: 0 0 0 1px #12366b15 }
 .viewer {
   padding: 0;
   border: none;
   color: var(--ink);
-  background: white;
+  background: var(--surface);
   width: min(840px, 96vw, 100dvh - 132px);
   max-width: none;
   max-height: 98dvh;
@@ -95,7 +95,7 @@
     overflow-x: auto;
     padding: 14px 2px 7px;
     scrollbar-width: thin;
-    scrollbar-color: #bfcee2 transparent;
+    scrollbar-color: var(--border) transparent;
   }
   .thumbs button { flex: none; width: 68px }
   .thumbs button:focus-visible { outline-offset: -1px }

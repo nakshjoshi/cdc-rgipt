@@ -24,6 +24,12 @@ npm start
 
 The homepage is prerendered at build time. Changing the production content requires another build and deployment. The development server refreshes local changes automatically.
 
+## Appearance
+
+The site follows the device theme until a visitor chooses a mode. On desktop, the sun or moon beside **Contact us** switches themes. In the compact menu, **Dark mode** appears below the section links. The browser saves the choice locally under `rgipt-cdc-theme`. If storage is blocked, the choice lasts for the current page.
+
+The [initial theme script](apps/web/app/theme.ts) runs before the first paint. The [switch](apps/web/components/theme-toggle.tsx) keeps open tabs in sync. Use the colour variables in [globals.css](apps/web/app/globals.css) for new sections and check both themes on phone and desktop.
+
 ## Where to work
 
 | Path | Purpose |
