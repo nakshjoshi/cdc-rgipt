@@ -1,0 +1,109 @@
+import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+
+export const root = () =>
+  process.env.CDC_ROOT || resolve(process.cwd(), "../../.cdc-preview");
+export const id = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,79}$/);
+export const file = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9_-]{0,110}\.(webp|jpg|png|pdf)$/);
+export const post = z.object({
+  id,
+  company: z.string(),
+  programme: z.string(),
+  alt: z.string(),
+  original: file,
+  thumb: file,
+});
+export const contact = z.object({
+  id,
+  name: z.string(),
+  email: z.email().optional(),
+  phone: z.string().optional(),
+});
+export const schema = z.object({
+  schema: z.literal(1),
+  id,
+  posts: z.array(post),
+  contacts: z.array(contact),
+});
+export type Release = z.infer<typeof schema>;
+export const headers = {
+  "Cache-Control": "private, no-store, max-age=0, must-revalidate",
+  "X-Content-Type-Options": "nosniff",
+} as const;
+
+export async function atomic(path: string, data: unknown) {
+  const temp = path + "." + randomUUID();
+  await writeFile(temp, JSON.stringify(data), {
+    mode: 0o600,
+    flag: "wx",
+    flush: true,
+  });
+  await rename(temp, path);
+}
+
+export async function storeRelease(dir: string, input: Release) {
+  const release = schema.parse(input);
+  await mkdir(join(dir, "releases"), { recursive: true });
+  await mkdir(join(dir, "withdrawn"), { recursive: true });
+  await atomic(join(dir, "releases", release.id + ".json"), release);
+  await atomic(join(dir, "active.json"), { id: release.id });
+}
+
+export async function readRelease(dir: string): Promise<Release> {
+  const pointer = JSON.parse(await readFile(join(dir, "active.json"), "utf8"));
+  const current = id.parse(pointer.id);
+  const release = schema.parse(
+    JSON.parse(
+      await readFile(join(dir, "releases", current + ".json"), "utf8"),
+    ),
+  );
+  if (release.id !== current) throw Error("Release mismatch");
+  const denied = new Set(await readdir(join(dir, "withdrawn")));
+  release.posts = release.posts.filter((p) => !denied.has("posts." + p.id));
+  release.contacts = release.contacts
+    .filter((c) => !denied.has("contacts." + c.id))
+    .map((c) => {
+      if (denied.has("contacts." + c.id + ".phone")) delete c.phone;
+      if (denied.has("contacts." + c.id + ".email")) delete c.email;
+      return c;
+    });
+  return release;
+}
+
+export async function withdraw(
+  dir: string,
+  group: string,
+  key: string,
+  field?: string,
+) {
+  const name = z.enum(["posts", "contacts"]).parse(group);
+  const target =
+    name +
+    "." +
+    id.parse(key) +
+    (field ? "." + z.enum(["phone", "email"]).parse(field) : "");
+  if (field && name !== "contacts") throw Error("Invalid target");
+  const path = join(dir, "withdrawn", target);
+  if ((await readdir(join(dir, "withdrawn"))).includes(target)) return;
+  if (!(await readRelease(dir))[name].some((row) => row.id === key))
+    throw Error("Unknown target");
+  await writeFile(path, JSON.stringify({ at: new Date().toISOString() }), {
+    flag: "wx",
+    flush: true,
+    mode: 0o600,
+  }).catch((err) => {
+    if (err.code !== "EEXIST") throw err;
+  });
+}
+
+export async function mediaFile(dir: string, key: string) {
+  if (!file.safeParse(key).success) return null;
+  const release = await readRelease(dir);
+  if (!release.posts.some((p) => p.original === key || p.thumb === key))
+    return null;
+  return join(dir, "objects", key);
+}

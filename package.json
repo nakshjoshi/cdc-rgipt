@@ -1,13 +1,25 @@
 {
   "name": "rgipt-bengaluru-cdc",
   "private": true,
-  "workspaces": ["apps/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "npm run dev -w @cdc/web",
     "build": "npm run build -w @cdc/web",
     "start": "npm run start -w @cdc/web",
-    "test": "node --experimental-strip-types --test tests/content.test.mjs",
-    "typecheck": "npm run typecheck -w @cdc/web"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "fixture": "node --experimental-strip-types scripts/fixture.mjs",
+    "preview": "npm run dev -w @cdc/preview",
+    "withdraw": "node --experimental-strip-types scripts/withdraw.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6"
+  }
 }
