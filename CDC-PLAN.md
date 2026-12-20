@@ -1,29 +1,28 @@
-# RGIPT Bengaluru CDC · Content and handover plan
+# RGIPT Career Development Cell · Content and handover plan
 
 ## Purpose
 
-Serve the Bengaluru campus. Employers should be able to identify relevant programmes and send a role to the CDC. Students should find the correct policy, forms, training information and people to contact. Use the shared office email as the stable point of contact when student coordinators change.
+The Career Development Cell serves all RGIPT campuses from its Bengaluru office. Employers should be able to send an internship or a full-time opening to the CDC. Students should find the correct policy, forms, training information and people to contact. Use the shared office email as the stable point of contact when student coordinators change.
 
 ## Page order and ownership
 
 | Section | What the visitor sees | Maintenance |
 | --- | --- | --- |
-| Welcome | Campus identity, full-colour photographs and two actions for employers and students | CDC office reviews the copy and images annually |
-| Quick links | Brochure, dated policy, programme guide and team directory | Check the PDF size, language, year and scope every time a document changes |
-| Programmes | BBA, MBA, M.Tech and doctoral study with expandable descriptions | Academic office verifies the catalogue and confirms each hiring cohort separately |
+| Welcome | Institute identity, full-colour photographs of Bengaluru and two actions for employers and students | CDC office reviews the copy and images annually |
+| Quick links | Brochure, Bengaluru placement policy, student coordinators and the CDC directory | Check the PDF size, language, year and scope every time a document changes |
 | Recruiters | How to submit an opening, arrange a talk, interview candidates and confirm offers | Placement officers verify the process, mailbox and any changes to the recruitment channel |
-| Placement outcomes | Campus figures, reporting date, definitions, source and approved recruiter list once supplied | Placement officer prepares each dated report, chairperson signs off |
+| Placement outcomes | Bengaluru students eligible and placed, calculated rate, academic year and report link | Placement officer prepares each dated report, chairperson signs off |
 | Student resources | Policy, registration links, counselling and time-sensitive announcements | CDC staff confirm applicable forms and remove closed notices at expiry |
-| Team | CDC staff with official contact links, followed by student coordinators | CDC office reviews at every change of role or term |
+| Team | CDC staff and student coordinators, followed by a separate Jais internship directory | CDC office reviews at every change of role or term |
 | Contact | Office mailbox, Bengaluru address and campus map | Institute administration verifies directions and address |
 
 ## Pending content for the first release
 
-The current placeholders have an explicit empty state in [campus.ts](apps/web/content/campus.ts). The public page never substitutes institute-wide results for Bengaluru figures.
+Keep the scope visible on each campus-specific policy, report and directory. The placement figures currently cover only Bengaluru.
 
-1. **Placement report and recruiters.** Replace `bengaluruReport: null` with a complete record conforming to `Report`. Provide the academic year, date, source URL, total students and how they were counted, unique students placed, verified employer count, explanatory notes and participating organisations approved for publication. Check that placed students fit the denominator. Report internships and offers separately. State how off-campus offers are counted. Verify recruiter name and logo permissions before introducing a logo strip. Maintain archived reports outside the current snapshot.
+1. **Placement updates.** The [2024–25 annual report](https://www.rgipt.ac.in/pdf/Annual-Reports/2024-25.pdf#page=421) lists 123 eligible students and 79 placed at Bengaluru on printed page 138. The page calculates 64.2% from these counts. When a newer campus report is approved, update the year, both counts, PDF link, printed page and file size together in `bengaluruReport`. Leave recruiter counts out until Bengaluru figures are confirmed.
 2. **Notices.** Add approved titles, dates and public links to `notices`. Use Indian Standard Time for deadlines. Currently the team must remove expired notices manually. The future CMS should do that automatically.
-3. **Student coordinators.** Add only confirmed names, programmes and institute email addresses to `coordinators`. Obtain consent and review the list every term.
+3. **Student coordinators.** Update the [Bengaluru roster](apps/web/content/coordinators.ts) each term. Include the name, department code, branch where distinct and RGIPT email. Omit personal contact details. An optional `photo` points to an approved WebP portrait by filename without the extension. The site uses a neutral avatar by default.
 4. **Documents.** The brochure linked by the Bengaluru site is labelled 2026–27. It contains material for more than one programme or campus. The Bengaluru placement policy reviewed is labelled 2025–26. Replace the policy link and its visible year together when CDC issues the next document. Check the forms with CDC before promoting them as current.
 5. **Optional additions.** Collect original recruiter testimonials with permissions, department-specific batch profiles and a short FAQ based on enquiries. Add them only when someone is responsible for maintaining them.
 
@@ -33,15 +32,15 @@ White is the main page surface. Blue anchors navigation and primary actions. Gre
 
 ## Sources and approvals
 
-- [Bengaluru campus](https://www.rgipt.ac.in/en/page/bengaluru), [CDC overview](https://www.rgipt.ac.in/en/page/overview-tp-eib), [programme catalogue](https://www.rgipt.ac.in/en/page/eib-programmes-offered) and [campus map](https://www.rgipt.ac.in/en/page/bengaluru-campus-map).
-- [CDC staff and portraits](https://www.rgipt.ac.in/en/page/cdc-people) and [CDC contact directory](https://www.rgipt.ac.in/en/page/cdc-contact-us). Only the main CDC staff list is used. The roster may change, so reconfirm before publication.
+- [Bengaluru campus](https://www.rgipt.ac.in/en/page/bengaluru), [CDC overview](https://www.rgipt.ac.in/en/page/overview-tp-eib) and [campus map](https://www.rgipt.ac.in/en/page/bengaluru-campus-map).
+- [CDC staff and portraits](https://www.rgipt.ac.in/en/page/cdc-people) and [CDC contact directory](https://www.rgipt.ac.in/en/page/cdc-contact-us). The project roster lists Dr. Arjun Deo and Dr. Karan Malik as vice-chairpersons. Dr. Malik’s vice-chairperson role was supplied separately. The directory lists him for Chemical Engineering among the seven Jais contacts for first- and second-year B.Tech internships. The faculty office lines for [Dr. Srivastava](https://www.rgipt.ac.in/faculty/Faculty/FacultyProfile?Sid=Kr%2F2STObRig%3D) and [Dr. Malik](https://www.rgipt.ac.in/faculty/Faculty/FacultyProfile?Sid=3vxn4llYTC4%3D) come from their faculty profiles. Reconfirm roles with the CDC before publication.
 - [Placement brochure 2026–27](https://rgipt.ac.in/pdf/CDC/Placement_Brochure_2026-27.pdf), pages 4 and 6 for the academic building photos, page 8 for the hiring process. [Placement policy](https://www.rgipt.ac.in/pdf/EIB/Placement-Policy.pdf) and [student downloads](https://www.rgipt.ac.in/en/page/student-downloads).
-- [Institute emblem](https://www.rgipt.ac.in/images/Logo-RGIPT-white.png), [Bengaluru entrance](https://www.rgipt.ac.in/site/writereaddata/siteContent/202605181624550991blr.jpg) and [MBA brochure](https://www.rgipt.ac.in/site/writereaddata/siteContent/202512031537344564MBA-Admission-2026_Brochure.pdf) for the convocation image. Confirm image rights and campus attribution for public release.
+- [Institute emblem](https://upload.wikimedia.org/wikipedia/en/9/91/Rajiv_Gandhi_Institute_of_Petroleum_Technology.png), [Bengaluru entrance](https://www.rgipt.ac.in/site/writereaddata/siteContent/202605181624550991blr.jpg) and [MBA brochure](https://www.rgipt.ac.in/site/writereaddata/siteContent/202512031537344564MBA-Admission-2026_Brochure.pdf) for the convocation image. Confirm image rights and campus attribution for public release.
 - [DM Sans](https://fontsource.org/fonts/dm-sans) is provided locally under its [font licence](apps/web/app/dm-sans-license.txt).
 
 ## How peer sites informed the design
 
-[IIT Kanpur](https://spo.iitk.ac.in/companies) separates employer and student tasks. [NIT Tiruchirappalli](https://www.nitt.edu/home/academics/departments/tp/) gives context to placement percentages. [IIIT Delhi](https://iiitd.ac.in/placement/stats) separates offers and internships. [IIIT Allahabad](https://placement.iiita.ac.in/) makes academic profiles available to recruiters. [BITS Pilani](https://www.bits-pilani.ac.in/placements/pilani/) explains each employer step. These patterns guide the site structure. Every local figure must come from RGIPT Bengaluru.
+[IIT Kanpur](https://spo.iitk.ac.in/companies) separates employer and student tasks. [NIT Tiruchirappalli](https://www.nitt.edu/home/academics/departments/tp/) gives context to placement percentages. [IIIT Delhi](https://iiitd.ac.in/placement/stats) separates offers and internships. [IIIT Allahabad](https://placement.iiita.ac.in/) makes academic profiles available to recruiters. [BITS Pilani](https://www.bits-pilani.ac.in/placements/pilani/) explains each employer step. These patterns guide the site structure. Source each figure from an RGIPT report that explicitly covers the campus and year shown.
 
 ## Future editorial architecture
 

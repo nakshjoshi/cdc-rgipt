@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./directory.css";
 
 const dmSans = localFont({
   src: "./dm-sans.woff2",
@@ -9,9 +10,9 @@ const dmSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Career Development Cell | RGIPT Bengaluru",
+  title: "Career Development Cell | RGIPT",
   description:
-    "Recruit at RGIPT Bengaluru, explore our programmes, find student placement resources and contact the Career Development Cell.",
+    "Based in Bengaluru, the Career Development Cell supports recruitment, internships and career development across all RGIPT campuses.",
   icons: { icon: "/images/rgipt.png" },
 };
 

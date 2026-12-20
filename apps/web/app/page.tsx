@@ -1,31 +1,35 @@
 import Image from "next/image";
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
-  Building2,
+  ChartPie,
   FileText,
   GraduationCap,
   Mail,
   MapPin,
-  Plus,
+  Phone,
   ScrollText,
   UsersRound,
 } from "lucide-react";
 import { Header } from "../components/header";
 import { CampusGallery } from "../components/campus-gallery";
 import {
+  type Contact as DirectoryContact,
   bengaluruReport,
-  coordinators,
   hiringSteps,
+  jaisDepartmentCoordinators,
+  jaisInternshipCommittee,
   links,
   notices,
   office,
-  programmes,
   staff,
 } from "../content/campus";
+import { Portrait } from "../components/portrait";
+import { StudentDirectory } from "../components/student-directory";
 
 const quickLinks = [
   {
@@ -34,12 +38,17 @@ const quickLinks = [
     icon: BookOpen,
     href: links.brochure,
   },
-  { label: "Placement policy", meta: "2025–26 · PDF", icon: ScrollText, href: links.policy },
   {
-    label: "Programme guide",
-    meta: "Degrees and specialisations",
+    label: "Placement policy",
+    meta: "Bengaluru · 2025–26 · PDF",
+    icon: ScrollText,
+    href: links.policy,
+  },
+  {
+    label: "Student coordinators",
+    meta: "Bengaluru · By branch",
     icon: GraduationCap,
-    href: "#programmes",
+    href: "#student-coordinators",
   },
   { label: "CDC directory", meta: "People and contacts", icon: UsersRound, href: "#team" },
 ];
@@ -48,9 +57,14 @@ const studentLinks = [
   { label: "Placement policy", meta: "Bengaluru · 2025–26 · PDF", href: links.policy },
   { label: "Registration forms", meta: "RGIPT student downloads", href: links.downloads },
   {
+    label: "Student coordinators",
+    meta: "Bengaluru · Find your branch",
+    href: "#student-coordinators",
+  },
+  {
     label: "Career counselling",
     meta: "Request a session with the CDC",
-    href: "mailto:" + office + "?subject=Career%20counselling%20-%20Bengaluru",
+    href: "mailto:" + office + "?subject=Career%20counselling",
   },
 ];
 
@@ -60,7 +74,7 @@ const roleTemplate = [
   "Internship or full-time",
   "Location",
   "Compensation",
-  "Eligible programmes",
+  "Eligible campuses and programmes",
   "Preferred dates",
   "Contact",
 ]
@@ -71,7 +85,7 @@ const hiringEmail =
   "mailto:" +
   office +
   "?subject=" +
-  encodeURIComponent("Recruitment at RGIPT Bengaluru") +
+  encodeURIComponent("Recruitment at RGIPT") +
   "&body=" +
   encodeURIComponent(roleTemplate);
 
@@ -89,7 +103,8 @@ function Welcome() {
             Cell<span className="period">.</span>
           </h1>
           <p className="lede">
-            Connecting RGIPT Bengaluru students with employers for internships and full-time roles.
+            From our Bengaluru office, we connect students across all RGIPT campuses with
+            employers for internships and full-time roles.
           </p>
           <div className="actions">
             <a href="#recruiters" className="button primary">
@@ -110,41 +125,15 @@ function Welcome() {
               {label}
               <small>{meta}</small>
             </span>
-            <ArrowUpRight className="shortcut-arrow" size={17} />
+            {href.startsWith("#") ? (
+              <ArrowDown className="shortcut-arrow" size={17} />
+            ) : (
+              <ArrowUpRight className="shortcut-arrow" size={17} />
+            )}
           </a>
         ))}
       </nav>
     </>
-  );
-}
-
-function Programmes() {
-  return (
-    <section className="wrap section split programmes" id="programmes">
-      <div>
-        <p className="eyebrow">Academics</p>
-        <h2>Programmes at Bengaluru</h2>
-        <p className="body-copy">
-          Explore the fields our students study, from business analytics to electric vehicle
-          technology and renewable energy.
-        </p>
-        <a className="inline-link" href={links.programmes}>
-          All programme details <ArrowUpRight />
-        </a>
-      </div>
-      <div className="subjects">
-        {programmes.map(({ degree, title, text }) => (
-          <details key={degree} name="degrees">
-            <summary>
-              <strong>{degree}</strong>
-              <span>{title}</span>
-              <Plus size={20} />
-            </summary>
-            <p>{text}</p>
-          </details>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -155,7 +144,7 @@ function Recruiters() {
         <div className="heading-row">
           <div>
             <p className="eyebrow">For recruiters</p>
-            <h2>Hire from RGIPT Bengaluru</h2>
+            <h2>Hire from RGIPT</h2>
           </div>
           <a className="button primary" href={hiringEmail}>
             Share a role <Mail />
@@ -177,25 +166,29 @@ function Recruiters() {
 
 function Placements() {
   const report = bengaluruReport;
+  const rate =
+    report.eligible > 0 ? ((report.placed / report.eligible) * 100).toFixed(1) + "%" : "—";
   const stats = [
-    { label: report?.cohort ?? "Students participating", value: report?.total, icon: UsersRound },
-    { label: "Students placed", value: report?.placed, icon: BriefcaseBusiness },
-    { label: "Recruiting organisations", value: report?.recruiters, icon: Building2 },
+    { label: "Eligible students", value: report.eligible, icon: UsersRound },
+    { label: "Students placed", value: report.placed, icon: BriefcaseBusiness },
+    { label: "Placement rate", value: rate, icon: ChartPie },
   ];
   return (
     <section id="placements" className="wrap section outcomes">
       <div className="heading-row">
         <div>
-          <p className="eyebrow">Bengaluru campus</p>
+          <p className="eyebrow">Bengaluru campus · {report.season}</p>
           <h2>Placement outcomes</h2>
         </div>
-        {report ? (
-          <a className="inline-link" href={report.source}>
-            {report.season} report <ArrowUpRight />
-          </a>
-        ) : (
-          <span className="pending">Awaiting campus data</span>
-        )}
+        <a className="inline-link report-link" href={report.source}>
+          <span>
+            RGIPT annual report
+            <small>
+              Page {report.printedPage} · PDF, {report.size}
+            </small>
+          </span>
+          <ArrowUpRight />
+        </a>
       </div>
       <dl>
         {stats.map(({ label, value, icon: Icon }) => (
@@ -204,31 +197,11 @@ function Placements() {
               <Icon size={22} />
               {label}
             </dt>
-            <dd>
-              {value ?? (
-                <>
-                  <span aria-hidden="true">—</span>
-                  <span className="sr-only">Not available yet</span>
-                </>
-              )}
-            </dd>
+            <dd>{value}</dd>
           </div>
         ))}
       </dl>
-      {report ? (
-        <>
-          <p>
-            As of {report.asOf}. {report.notes}
-          </p>
-          <h3>Past recruiters</h3>
-          <p>{report.employers.join(" · ")}</p>
-        </>
-      ) : (
-        <p>
-          Figures and recruiter names will appear here once the Bengaluru CDC verifies the report.{" "}
-          <a href="#contact">Contact the office</a> for placement enquiries.
-        </p>
-      )}
+      <p>The placement rate is the percentage of eligible Bengaluru students who were placed.</p>
     </section>
   );
 }
@@ -246,8 +219,8 @@ function Students() {
         <p className="eyebrow">For students</p>
         <h2>Prepare for placements</h2>
         <p className="body-copy">
-          Find forms, review the placement rules or ask for interview guidance. Confirm the current
-          dates and forms for your programme with the CDC.
+          Find placement forms, contact a student coordinator or request interview guidance. Check
+          with the CDC for dates and policies that apply to your campus.
         </p>
         {studentLinks.map((link) => (
           <a className="resource" href={link.href} key={link.label}>
@@ -255,7 +228,13 @@ function Students() {
               {link.label}
               <small>{link.meta}</small>
             </span>
-            {link.href.startsWith("mailto:") ? <Mail /> : <ArrowUpRight />}
+            {link.href.startsWith("mailto:") ? (
+              <Mail />
+            ) : link.href.startsWith("#") ? (
+              <ArrowDown />
+            ) : (
+              <ArrowUpRight />
+            )}
           </a>
         ))}
         <div className="notices">
@@ -278,51 +257,105 @@ function Students() {
   );
 }
 
+function EmailLink({ person, email = person.email }: { person: DirectoryContact; email?: string }) {
+  return (
+    <a
+      className="person-email"
+      href={`mailto:${email}`}
+      aria-label={`Email ${person.name} at ${email}`}
+    >
+      <Mail size={16} />
+      <span>{email}</span>
+    </a>
+  );
+}
+
+function StaffContacts({ person }: { person: DirectoryContact }) {
+  const { phone } = person;
+  return (
+    <div className="staff-contacts">
+      {phone && (
+        <a
+          href={`tel:${phone.number.replaceAll(" ", "")}`}
+          aria-label={`Call ${person.name}, ${phone.label}, ${phone.number}`}
+        >
+          <Phone size={16} />
+          <span>
+            <small>{phone.label}</small>
+            {phone.number}
+          </span>
+        </a>
+      )}
+      <EmailLink person={person} />
+      {person.alternateEmail && <EmailLink person={person} email={person.alternateEmail} />}
+    </div>
+  );
+}
+
+function Directory({
+  people,
+  layout,
+}: {
+  people: DirectoryContact[];
+  layout: "staff" | "committee" | "department-list";
+}) {
+  return (
+    <ul className={`directory ${layout}`}>
+      {people.map((person) => (
+        <li key={person.email}>
+          <Portrait photo={person.photo} />
+          <div>
+            {person.title && <span className="position">{person.role}</span>}
+            <strong>{person.name}</strong>
+            <p>{person.title ?? person.role}</p>
+            {layout === "committee" && <EmailLink person={person} />}
+          </div>
+          {layout === "staff" && <StaffContacts person={person} />}
+          {layout === "department-list" && <EmailLink person={person} />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Team() {
   return (
-    <section id="team" className="wrap section team">
-      <div className="heading-row">
-        <div>
-          <p className="eyebrow">People</p>
-          <h2>Meet the CDC team</h2>
+    <section id="team" className="team" aria-labelledby="team-title">
+      <div className="wrap section">
+        <div className="heading-row">
+          <div>
+            <p className="eyebrow">Bengaluru office</p>
+            <h2 id="team-title">Meet the CDC team</h2>
+          </div>
+          <div className="team-links">
+            <a href="#jais-internships" className="inline-link">
+              Jais internships <ArrowDown />
+            </a>
+            <a href={links.team} className="inline-link">
+              Institute directory <ArrowUpRight />
+            </a>
+          </div>
         </div>
-        <a href={links.team} className="inline-link">
-          Institute directory <ArrowUpRight />
-        </a>
+        <Directory people={staff} layout="staff" />
+        <StudentDirectory />
       </div>
-      <ul className="staff">
-        {staff.map((person) => (
-          <li key={person.email}>
-            <Image src={"/images/" + person.photo + ".webp"} alt="" width={92} height={92} />
+      <section id="jais-internships" className="internships" aria-labelledby="jais-title">
+        <div className="wrap section">
+          <p className="eyebrow">Jais campus</p>
+          <h2 id="jais-title">Internship contacts</h2>
+          <p className="body-copy">For first- and second-year B.Tech students at Jais.</p>
+          <div className="internship-groups">
             <div>
-              <h3>{person.name}</h3>
-              <p>{person.role}</p>
+              <h3>Internship committee</h3>
+              <Directory people={jaisInternshipCommittee} layout="committee" />
             </div>
-            <a href={"mailto:" + person.email} aria-label={"Email " + person.name}>
-              <Mail size={17} />
-              <span>Email</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <details className="coordinators">
-        <summary>
-          Student coordinators <Plus size={20} />
-        </summary>
-        {coordinators.length ? (
-          coordinators.map((c) => (
-            <a className="resource" key={c.email} href={"mailto:" + c.email}>
-              {c.name} · {c.programme}
-              <Mail />
-            </a>
-          ))
-        ) : (
-          <p>
-            The coordinator list is pending confirmation. For now, email{" "}
-            <a href={"mailto:" + office}>{office}</a> with your programme and year.
-          </p>
-        )}
-      </details>
+            <div>
+              <h3>Department coordinators</h3>
+              <Directory people={jaisDepartmentCoordinators} layout="department-list" />
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
   );
 }
@@ -352,7 +385,7 @@ function Contact() {
           </address>
         </div>
         <div className="bottom">
-          <a href={links.campus}>
+          <a href={links.institute}>
             Rajiv Gandhi Institute of Petroleum Technology <ArrowUpRight size={15} />
           </a>
           <a href="#home">
@@ -373,7 +406,6 @@ export default function Home() {
       <Header />
       <main id="main">
         <Welcome />
-        <Programmes />
         <Recruiters />
         <Placements />
         <Students />

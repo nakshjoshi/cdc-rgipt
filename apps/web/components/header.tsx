@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Mail, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "../content/campus";
 
@@ -51,11 +51,11 @@ export function Header() {
           href="#home"
           className="brand"
           onClick={() => setOpen(false)}
-          aria-label="RGIPT Bengaluru home"
+          aria-label="RGIPT Career Development Cell home"
         >
-          <Image src="/images/rgipt.png" width={48} height={56} alt="" />
+          <Image src="/images/rgipt.png" width={301} height={332} alt="" />
           <span>
-            RGIPT<small>Bengaluru Campus</small>
+            RGIPT<small>Career Development Cell</small>
           </span>
         </a>
         <button
@@ -86,7 +86,7 @@ export function Header() {
           aria-current={active === "contact" ? "location" : undefined}
           onClick={() => setOpen(false)}
         >
-          Contact us <ArrowUpRight size={17} />
+          <Mail size={16} /> <span>Contact us</span>
         </a>
       </div>
     </header>

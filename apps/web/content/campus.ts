@@ -1,9 +1,8 @@
-// Public content only. Keep names and programme availability in sync with the campus directory.
+// RGIPT-wide CDC services are based in Bengaluru. Label campus-specific data at the point of use.
 export const office = "cdc_office@rgipt.ac.in";
 export const links = {
-  campus: "https://www.rgipt.ac.in/en/page/bengaluru",
+  institute: "https://www.rgipt.ac.in/",
   map: "https://www.rgipt.ac.in/en/page/bengaluru-campus-map",
-  programmes: "https://www.rgipt.ac.in/en/page/eib-programmes-offered",
   team: "https://www.rgipt.ac.in/en/page/cdc-people",
   policy: "https://www.rgipt.ac.in/pdf/EIB/Placement-Policy.pdf",
   brochure: "https://rgipt.ac.in/pdf/CDC/Placement_Brochure_2026-27.pdf",
@@ -12,7 +11,6 @@ export const links = {
 
 export const navigation = [
   { id: "home", title: "Home" },
-  { id: "programmes", title: "Programmes" },
   { id: "recruiters", title: "Recruiters" },
   { id: "placements", title: "Placements" },
   { id: "students", title: "Students" },
@@ -37,33 +35,10 @@ export const photos = [
   },
 ];
 
-export const programmes = [
-  {
-    degree: "BBA",
-    title: "Bachelor of Business Administration",
-    text: "A three-year, full-time undergraduate programme in business administration.",
-  },
-  {
-    degree: "MBA",
-    title: "Master of Business Administration",
-    text: "The Bengaluru campus offers a general MBA, an MBA in Business Analytics and an MBA in Energy Transition for working professionals.",
-  },
-  {
-    degree: "M.Tech",
-    title: "Master of Technology",
-    text: "Students specialise in Electric Vehicle Technology or Renewable Energy.",
-  },
-  {
-    degree: "PhD",
-    title: "Doctoral research",
-    text: "Research areas include Electrical and Electronics Engineering, Mechanical Engineering, and Material Science and Engineering.",
-  },
-];
-
 export const hiringSteps = [
   {
     title: "Share an opening",
-    text: "Send the role, location, compensation, eligible programmes and preferred dates to the CDC.",
+    text: "Send the CDC the role, location, pay, eligibility criteria and preferred dates.",
   },
   {
     title: "Meet the students",
@@ -79,48 +54,115 @@ export const hiringSteps = [
   },
 ];
 
-export const staff = [
+export type Contact = {
+  name: string;
+  role: string;
+  title?: string;
+  email: string;
+  alternateEmail?: string;
+  phone?: { label: "Faculty office" | "Mobile"; number: string };
+  photo: string;
+};
+
+const chairMailbox = "chairman_cdc@rgipt.ac.in";
+
+const karanMalik = {
+  name: "Dr. Karan Malik",
+  email: "kmallik@rgipt.ac.in",
+  photo: "karan",
+};
+
+export const staff: Contact[] = [
   {
     name: "Dr. Jaya Srivastava",
     role: "Chairperson",
-    email: "chairman_cdc@rgipt.ac.in",
+    email: "jsrivastava@rgipt.ac.in",
+    alternateEmail: chairMailbox,
+    phone: { label: "Faculty office", number: "+91 535 270 4525" },
     photo: "jaya",
   },
-  { name: "Dr. Arjun Deo", role: "Vice-Chairperson", email: "arjund@rgipt.ac.in", photo: "arjun" },
   {
-    name: "Mr. Sunil Singh",
-    role: "Training and Placement Officer",
-    email: "sunil.singh@rgipt.ac.in",
-    photo: "sunil",
+    name: "Dr. Arjun Deo",
+    role: "Vice-Chairperson",
+    email: "arjund@rgipt.ac.in",
+    alternateEmail: chairMailbox,
+    phone: { label: "Mobile", number: "+91 89295 21609" },
+    photo: "arjun",
+  },
+  {
+    ...karanMalik,
+    role: "Vice-Chairperson",
+    phone: { label: "Faculty office", number: "+91 535 270 4811" },
   },
   {
     name: "Mr. Anat Shrivastava",
     role: "Training and Placement Officer",
     email: "anats@rgipt.ac.in",
+    phone: { label: "Mobile", number: "+91 90398 12595" },
     photo: "anat",
   },
   {
     name: "Mr. Vamsi Krishna Dasore",
     role: "CDC Assistant",
     email: "vk.dasore@rgipt.ac.in",
+    phone: { label: "Mobile", number: "+91 86394 91429" },
     photo: "vamsi",
   },
 ];
 
-// A missing campus report is different from a season with zero placements.
-// Publish a complete approved record, including its basis and off-campus notes.
-type Report = {
-  season: string;
-  asOf: string;
-  source: string;
-  total: number;
-  cohort: string;
-  placed: number;
-  recruiters: number;
-  notes: string;
-  employers: string[];
+export const jaisInternshipCommittee: Contact[] = [
+  {
+    name: "Dr. Koushik Guha Biswas",
+    role: "Chairperson",
+    title: "Dean, Students’ Affairs",
+    email: "kbiswas@rgipt.ac.in",
+    photo: "koushik",
+  },
+  {
+    name: "Dr. Ankur Pandey",
+    role: "Convener",
+    title: "Chairman, DIC Committee",
+    email: "apandey@rgipt.ac.in",
+    photo: "ankur",
+  },
+];
+
+export const jaisDepartmentCoordinators: Contact[] = [
+  { ...karanMalik, role: "Chemical Engineering" },
+  {
+    name: "Dr. Amit Saxena",
+    role: "Petroleum Engineering",
+    email: "asaxena@rgipt.ac.in",
+    photo: "amit",
+  },
+  {
+    name: "Dr. Saptarshi Ghosh",
+    role: "Electrical and Electronics Engineering",
+    email: "sghosh@rgipt.ac.in",
+    photo: "saptarshi",
+  },
+  {
+    name: "Dr. Vivek Singh Baghel",
+    role: "Computer Science and Engineering",
+    email: "vbaghel@rgipt.ac.in",
+    photo: "vivek",
+  },
+  {
+    name: "Dr. Dhrubasish Bhattacharyya",
+    role: "Mathematics and Computing",
+    email: "dhrubasish@rgipt.ac.in",
+    photo: "dhrubasish",
+  },
+];
+
+// The English edition starts partway through the bilingual PDF.
+export const bengaluruReport = {
+  season: "2024–25",
+  source: "https://www.rgipt.ac.in/pdf/Annual-Reports/2024-25.pdf#page=421",
+  printedPage: 138,
+  size: "153 MB",
+  eligible: 123,
+  placed: 79,
 };
 
-export const bengaluruReport: Report | null = null;
 export const notices: { title: string; date: string; href: string }[] = [];
-export const coordinators: { name: string; programme: string; email: string }[] = [];

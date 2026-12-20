@@ -1,0 +1,192 @@
+/* Keep the same portrait crop and email treatment across the three directories. */
+.team { border-top: 1px solid var(--line) }
+.team-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(16px, 2vw, 34px) }
+.team-links a[href^="#"]:hover svg { transform: translateY(3px) }
+.portrait {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: var(--portrait-size, 52px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eef3fb;
+  color: #839abb;
+}
+.portrait img { object-fit: cover; object-position: center 23% }
+.portrait:after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #0c204212 }
+.directory li { display: flex; gap: 16px }
+.directory strong, .student-list strong {
+  display: block;
+  font-size: 1.06rem;
+  letter-spacing: -.022em;
+  font-weight: 660;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.directory p { font-size: .93rem; line-height: 1.45; margin-top: 4px }
+.person-email, .staff-contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: .89rem;
+  color: var(--blue);
+  font-weight: 560;
+}
+.person-email:hover, .staff-contacts a:hover, .student-list a:hover .student-email { text-decoration: underline; text-underline-offset: 4px }
+
+.staff {
+  --portrait-size: clamp(88px, 7.2vw, 108px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px clamp(16px, 2vw, 32px);
+  margin: 48px 0 42px;
+}
+.staff li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 12px; align-items: start }
+.staff .portrait { margin-bottom: 6px }
+.staff-contacts { display: grid; justify-items: start; min-width: 0 }
+.staff-contacts a { min-height: 34px; max-width: 100%; overflow-wrap: anywhere }
+.staff-contacts a[href^="tel"] { color: var(--ink); font-variant-numeric: tabular-nums; padding-block: 4px; margin-bottom: 4px; align-items: end }
+.staff-contacts a[href^="tel"] svg { color: var(--blue); margin-bottom: 3px }
+.staff-contacts small { display: block; color: var(--text); font-size: .8rem; font-weight: 500 }
+
+/* Student contacts */
+.student-directory { border-top: 1px solid var(--line); padding-top: 44px }
+.student-directory h3 { font-size: clamp(1.55rem, 2.15vw, 2rem); letter-spacing: -.04em; text-wrap: balance }
+.directory-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 330px);
+  padding: 0 0 0 15px;
+  border: 1px solid #c9d5e5;
+  border-radius: 12px;
+  color: var(--text);
+}
+.directory-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #144fdd19 }
+.directory-search input {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  outline: 0;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+}
+.directory-search input::placeholder { color: #5d6f89; opacity: 1 }
+.directory-search input::-webkit-search-cancel-button { display: none }
+.directory-search button { flex: none; width: 44px; height: 44px; color: var(--blue) }
+.directory-filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; border-bottom: 1px solid var(--line) }
+.directory-filters [role="group"] { display: flex; gap: clamp(10px, 1.5vw, 24px) }
+.directory-filters button {
+  min-width: 44px;
+  min-height: 48px;
+  padding-inline: 6px;
+  font-weight: 620;
+  font-size: .96rem;
+  color: var(--text);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.directory-filters button:hover { color: var(--blue) }
+.directory-filters [aria-pressed="true"] { color: var(--blue); border-color: currentColor }
+.directory-filters p { font-size: .89rem; font-variant-numeric: tabular-nums }
+.student-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(28px,3.4vw,56px) }
+.student-list li { border-bottom: 1px solid var(--line) }
+.student-list a { display: flex; align-items: center; gap: 13px; height: 100%; padding-block: 21px }
+.student-list strong { font-size: 1rem }
+.student-email { display: flex; align-items: center; color: var(--blue); font-size: .88rem; font-weight: 500; gap: 6px; margin-top: 4px; overflow-wrap: anywhere }
+.student-list a:hover .portrait { color: var(--blue); background: #e4edff }
+.branch { flex: none; margin-left: auto; color: #3d5475; font-size: .8rem; font-weight: 630; white-space: nowrap }
+.directory-empty { text-align: center; padding: 40px 0 12px }
+.toggle-coordinators { display: flex; margin: 24px auto 0; font-size: .97rem }
+.toggle-coordinators[aria-expanded="true"] svg { transform: rotate(180deg) }
+
+/* Jais internships */
+.internships { background: var(--mist) }
+.internships .body-copy { margin: 15px 0 0; max-width: none }
+.internship-groups { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 5vw, 84px); margin-top: 42px }
+.internship-groups > div { display: flex; flex-direction: column }
+.internship-groups h3 { margin-bottom: 20px; font-size: 1.32rem }
+.committee {
+  --portrait-size: 80px;
+  flex: 1;
+  display: grid;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #dfe7f5;
+  padding: 0 clamp(20px, 2.5vw, 40px);
+}
+.committee li { padding-block: 24px; align-items: center; gap: 20px }
+.committee li+li { border-top: 1px solid var(--line) }
+.committee .position { display: block; font-size: .8rem; font-weight: 680; color: var(--green); margin-bottom: 6px }
+.committee strong { font-size: 1.16rem }
+.department-list { border-block: 1px solid #d4dfef }
+.department-list li { align-items: center; padding-block: 15px }
+.department-list li+li { border-top: 1px solid #d4dfef }
+.department-list .person-email { margin-left: auto }
+.department-list .person-email span { overflow-wrap: anywhere }
+
+@media (min-width: 1051px) and (max-width: 1290px) {
+  .staff { grid-template-columns: 1.08fr 1.08fr .9fr .94fr 1fr; column-gap: 14px }
+  .staff-contacts a { font-size: .84rem; gap: 5px }
+}
+@media (max-width: 1180px) {
+  .committee { --portrait-size: 66px }
+  .committee li { gap: 14px }
+  .student-list { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 1050px) {
+  .staff { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 32px }
+  .staff li { flex-basis: 30%; display: flex; flex-direction: column; align-items: center; text-align: center }
+  .staff-contacts { justify-items: center }
+  .internship-groups { grid-template-columns: 1fr }
+  .committee { grid-template-columns: 1fr 1fr; padding: 24px 0 }
+  .committee li { padding: 0 24px }
+  .committee li+li { border-top: none; border-left: 1px solid var(--line) }
+  .committee strong { font-size: 1.05rem }
+}
+@media (max-width: 760px) {
+  .team .heading-row { gap: 12px }
+  .team-links { font-size: .91rem }
+  .staff { --portrait-size: 66px; display: grid; grid-template-columns: 1fr; gap: 0; margin: 16px 0 22px }
+  .staff li { display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto; grid-row: auto; gap: 5px 16px; text-align: left; padding: 18px 0 }
+  .staff li+li { border-top: 1px solid var(--line) }
+  .staff .portrait { margin: 0; grid-row: span 2; align-self: start }
+  .staff-contacts { justify-items: start }
+  .staff-contacts a { min-height: 40px; font-size: .9rem }
+  .student-directory { padding-top: 32px }
+  .directory-search { width: 100% }
+  .directory-filters { margin-top: 12px; flex-wrap: wrap; gap: 0; border-bottom: none }
+  .directory-filters [role="group"] { width: 100%; gap: 0; justify-content: space-between; border-bottom: 1px solid var(--line) }
+  .directory-filters p { margin: 18px 0 0; font-size: .84rem }
+  .student-list { grid-template-columns: 1fr }
+  .student-list a { padding-block: 17px }
+  .internship-groups { gap: 32px; margin-top: 28px }
+  .internship-groups h3 { font-size: 1.18rem; margin-bottom: 14px }
+  .committee { grid-template-columns: 1fr; padding: 0 20px }
+  .committee li { padding: 19px 0 }
+  .committee li+li { border-top: 1px solid var(--line); border-left: none }
+  .committee .person-email { margin-bottom: -8px }
+}
+@media (max-width: 600px) {
+  .directory { --portrait-size: 52px }
+  .directory li { column-gap: 13px }
+  .directory strong { font-size: 1rem }
+  .directory p { font-size: .88rem }
+  .department-list .person-email { justify-content: center; flex: none; width: 44px; border-radius: 50%; background: white; border: 1px solid var(--line) }
+  .department-list .person-email span { display: none }
+}
+@media (max-width: 380px) {
+  .team-links { font-size: .82rem; column-gap: 12px }
+  .team-links a { gap: 4px }
+  .student-list, .directory { --portrait-size: 44px }
+  .student-list a { gap: 10px }
+  .student-email { font-size: .8rem }
+  .branch { font-size: .72rem }
+  .committee { padding: 0 14px }
+}
