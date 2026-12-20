@@ -13,7 +13,13 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "fixture": "node --experimental-strip-types scripts/fixture.mjs",
     "preview": "npm run dev -w @cdc/preview",
-    "withdraw": "node --experimental-strip-types scripts/withdraw.mjs"
+    "withdraw": "node --experimental-strip-types scripts/withdraw.mjs",
+    "setup": "node scripts/setup.mjs",
+    "db": "docker compose --env-file .cdc-dev/local.env up -d --wait db",
+    "cms": "node --env-file=.cdc-dev/local.env --experimental-strip-types apps/api/start.ts",
+    "test:api": "node --env-file=.cdc-dev/local.env --experimental-strip-types --test --test-concurrency=1 tests/access.mjs",
+    "build:cms": "npm run build -w @cdc/cms",
+    "build:preview": "npm run build -w @cdc/preview"
   },
   "engines": {
     "node": ">=22"

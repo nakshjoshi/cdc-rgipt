@@ -14,3 +14,5 @@ test-results/
 # Private continuity archive and local CMS state
 /project-context/private/
 /.cdc*/
+
+/apps/cms/dist/

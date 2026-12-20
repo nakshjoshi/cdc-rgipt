@@ -1,0 +1,16 @@
+name: CDC checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run setup && npm run db && npm run fixture
+      - run: npm test && npm run test:api
+      - run: npm run typecheck && npm run build:cms && npm run build:preview && npm run build
+      - run: node --experimental-strip-types tests/outage.mjs
