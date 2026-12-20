@@ -12,28 +12,10 @@ import { z } from "zod";
 import { id } from "@cdc/delivery";
 import { audit, transaction, type DB } from "./db.ts";
 
-export type Actor = {
-  username: string;
-  role: "student" | "staff" | "admin" | "leadership";
-  sections: string[];
-};
-export class Problem extends Error {
-  status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
-const digest = (value: string) =>
-  createHash("sha256").update(value).digest("hex");
-export function requireRole(actor: Actor, ...roles: string[]) {
-  if (!roles.includes(actor.role))
-    throw new Problem(403, "You do not have permission for this action.");
-}
-export function checkSection(actor: Actor, section: string) {
-  if (actor.role === "student" && !actor.sections.includes(section))
-    throw new Problem(403, "This section is not assigned to you.");
-}
+import { Problem, requireRole, checkSection, type Actor } from "./policy.ts";
+import { workflow } from "./workflow.ts";
+const digest = (input: string) =>
+  createHash("sha256").update(input).digest("hex");
 export function createApp(pool: DB, dir: string, origin: string) {
   const app = express();
   const api = express.Router();
@@ -111,7 +93,11 @@ export function createApp(pool: DB, dir: string, origin: string) {
   api.get("/work", async (_, res) => {
     const a: Actor = res.locals.actor;
     const result = await pool.query(
-      "select c.*,r.data from changes c join revisions r on r.change_id=c.id and r.version=c.version where ($1::boolean or (c.author=$2 and c.section=any($3))) order by updated desc",
+      `select c.*,r.data,j.due,j.mode,l.activated,l.verified,case when $1 then old.data else null end as previous
+ from changes c join revisions r on r.change_id=c.id and r.version=c.version
+ left join jobs j on j.change_id=c.id and j.schedule=c.schedule
+ left join releases l on l.id=j.id
+ left join changes b on b.id=c.base_id left join revisions old on old.change_id=b.id and old.version=b.version where ($1::boolean or (c.author=$2 and c.section=any($3))) order by c.updated desc`,
       [a.role !== "student", a.username, a.sections],
     );
     res.json(result.rows);
@@ -165,7 +151,7 @@ export function createApp(pool: DB, dir: string, origin: string) {
       const {
         rows: [change],
       } = await db.query(
-        "insert into changes(author,section,key) values($1,$2,$3) returning *",
+        "insert into changes(author,section,key,base_id) values($1,$2,$3,(select change_id from published where section=$2 and key=$3)) returning *",
         [a.username, section, key],
       );
       await db.query(
@@ -177,6 +163,7 @@ export function createApp(pool: DB, dir: string, origin: string) {
     });
     res.status(201).json(item);
   });
+  workflow(api, pool, dir);
   api.use((req, res) => {
     if (res.locals.actor.role === "student" && req.method !== "GET")
       throw new Problem(403, "Action restricted");
@@ -185,13 +172,11 @@ export function createApp(pool: DB, dir: string, origin: string) {
   app.use(express.static("apps/cms/dist"));
   app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
     if (error instanceof z.ZodError) {
-      res
-        .status(422)
-        .json({
-          error: error.issues
-            .map((i) => i.path.join(".") + " " + i.message)
-            .join(", "),
-        });
+      res.status(422).json({
+        error: error.issues
+          .map((i) => i.path.join(".") + " " + i.message)
+          .join(", "),
+      });
       return;
     }
     if (error instanceof Problem) {

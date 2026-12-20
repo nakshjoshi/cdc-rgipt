@@ -43,12 +43,40 @@ export default function View({ initial }: { initial: Release | null }) {
       </main>
     );
   return (
-    <main className="wrap demo">
+    <main className="wrap demo" data-release={data.id}>
       <div className="heading-row">
         <strong>RGIPT · Career Development Cell</strong>
         <ThemeToggle />
       </div>
       <p className="eyebrow">Publication preview · Sample data</p>
+      {data.notices.length > 0 && (
+        <section>
+          <h2>Notices</h2>
+          {data.notices.map((n) => (
+            <article key={n.id}>
+              <h3>
+                <a href={n.href}>{n.title}</a>
+              </h3>
+              {n.body && <p>{n.body}</p>}
+              <p>
+                {n.deadline ? "Register by" : "Open until"}{" "}
+                {new Date(n.deadline || n.expires).toLocaleString("en-IN", {
+                  timeZone: "Asia/Kolkata",
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                })}{" "}
+                IST
+              </p>
+            </article>
+          ))}
+        </section>
+      )}
+      {data.inboxes.map((n) => (
+        <section key={n.id}>
+          <h3>{n.title}</h3>
+          <a href={"mailto:" + n.email}>{n.email}</a>
+        </section>
+      ))}
       {data.posts.length > 0 && (
         <section>
           <h2>Placement highlights</h2>

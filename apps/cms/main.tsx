@@ -76,49 +76,7 @@ function Access({ run, revision }: { run: Run; revision: number }) {
     </article>
   ));
 }
-function Editor({ run, actor }: { run: Run; actor: Actor }) {
-  return (
-    <article>
-      <h2>New draft</h2>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          const f = new FormData(e.currentTarget);
-          run(
-            () =>
-              api("changes", {
-                section: f.get("section"),
-                key: f.get("key"),
-                data: { title: f.get("title") },
-              }),
-            "Draft saved.",
-          );
-        }}
-      >
-        <label>
-          Section
-          <select name="section">
-            {(actor.role === "student"
-              ? actor.sections
-              : ["notices", "jais", "team"]
-            ).map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Record ID
-          <input required name="key" pattern="[a-z0-9][a-z0-9_\\-]*" />
-        </label>
-        <label>
-          Title
-          <input name="title" required />
-        </label>
-        <button>Save draft</button>
-      </form>
-    </article>
-  );
-}
+import { Editor, Queue } from "./editor";
 function App() {
   const [actor, login] = useState<Actor | null>(null),
     [rows, set] = useState<Draft[]>([]),
@@ -141,9 +99,20 @@ function App() {
   }, []);
   useEffect(() => {
     if (!actor) return;
-    api(tab === "Activity" ? "audit" : "work")
-      .then((result) => (tab === "Activity" ? history(result) : set(result)))
-      .catch((e) => fail(e.message));
+    let alive = true;
+    const load = () =>
+      api(tab === "Activity" ? "audit" : "work")
+        .then(
+          (result) =>
+            alive && (tab === "Activity" ? history(result) : set(result)),
+        )
+        .catch((e) => alive && fail(e.message));
+    load();
+    const timer = setInterval(load, 8000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
   }, [actor, revision, tab]);
   const run: Run = async (fn, success = "") => {
     pending(true);
@@ -279,25 +248,12 @@ function App() {
             }
           />
         ) : (
-          <article>
-            {!rows.length && (
-              <p>No drafts yet. Create a draft to start a review.</p>
-            )}
-            {rows.map((item) => (
-              <div className="row" key={item.id}>
-                <div>
-                  <small>
-                    {item.section} · v{item.version}
-                  </small>
-                  <strong>{item.data.title || item.key}</strong>
-                  <small>
-                    {item.author} · {date(item.updated)}
-                  </small>
-                </div>
-                <span>{item.state}</span>
-              </div>
-            ))}
-          </article>
+          <Queue
+            rows={rows}
+            actor={actor}
+            run={run}
+            refresh={() => refresh((r) => r + 1)}
+          />
         )}
       </main>
     </div>

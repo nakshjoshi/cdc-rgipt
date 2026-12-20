@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -52,4 +53,47 @@ export async function login(request, username) {
   const r = await api(request, "", "/login", { username, password });
   if (!r.ok) throw Error(await r.text());
   return r.headers.get("set-cookie").split(";")[0];
+}
+
+export async function preview(t, root, port = 3198) {
+  const origin = "http://127.0.0.1:" + port;
+  const child = spawn(
+    process.execPath,
+    [
+      "../../node_modules/next/dist/bin/next",
+      "start",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      String(port),
+    ],
+    {
+      cwd: "apps/preview",
+      env: { PATH: process.env.PATH, CDC_ROOT: root, NODE_ENV: "production" },
+      stdio: ["ignore", "pipe", "inherit"],
+    },
+  );
+  t.after(async () => {
+    if (child.exitCode === null) {
+      child.kill();
+      await once(child, "exit");
+    }
+  });
+  await new Promise((done, fail) => {
+    const timer = setTimeout(
+      () => fail(Error("Preview failed to start")),
+      15000,
+    );
+    child.stdout.on("data", (chunk) => {
+      if (/ready/i.test(chunk)) {
+        clearTimeout(timer);
+        done();
+      }
+    });
+    child.on("exit", () => {
+      clearTimeout(timer);
+      fail(Error("Preview stopped"));
+    });
+  });
+  return origin;
 }

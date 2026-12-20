@@ -14,6 +14,14 @@ export type Draft = {
   author: string;
   data: Record<string, any>;
   updated: string;
+  previous?: Record<string, any>;
+  comment?: string;
+  earliest?: string;
+  schedule: number;
+  due?: string;
+  verified?: string;
+  activated?: string;
+  reviewer?: string;
 };
 export const date = (iso: string) =>
   new Date(iso).toLocaleString("en-IN", {
