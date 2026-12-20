@@ -205,7 +205,7 @@
 .department-list li { align-items: center; padding-block: 15px }
 .department-list li+li { border-top: 1px solid #d4dfef }
 .department-list .person-email { margin-left: auto }
-.department-list .person-email span { overflow-wrap: anywhere }
+.directory .person-email span { overflow-wrap: anywhere }
 
 @media (min-width: 1051px) and (max-width: 1290px) {
   .staff { grid-template-columns: 1.08fr 1.08fr .9fr .94fr 1fr; column-gap: 14px }
@@ -219,7 +219,7 @@
   .staff { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 32px }
   .staff li { flex-basis: 30%; display: flex; flex-direction: column; align-items: center; text-align: center }
   .staff-contacts { justify-items: center }
-  .internship-groups { grid-template-columns: 1fr }
+  .internship-groups { grid-template-columns: minmax(0, 1fr) }
   .committee { grid-template-columns: 1fr 1fr; padding: 24px 0 }
   .committee li { padding: 0 24px }
   .committee li+li { border-top: none; border-left: 1px solid var(--line) }

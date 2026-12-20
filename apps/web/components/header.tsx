@@ -5,39 +5,84 @@ import { Mail, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "../content/campus";
 
+const sectionIds = [...navigation.map(({ id }) => id), "contact"];
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const header = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = [
-      ...navigation.map(({ id }) => document.getElementById(id)!),
-      document.getElementById("contact")!,
-    ];
+    const bar = progress.current!;
+    const topBar = header.current!;
+    const root = document.documentElement;
+    let frame = 0;
+    let currentId = "";
+
     function update() {
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        setActive("contact");
-        return;
+      frame = 0;
+      const height = root.clientHeight;
+      const range = Math.max(0, root.scrollHeight - height);
+      const y = Math.max(0, window.scrollY);
+      const atBottom = range > 0 && y >= range - 1;
+      const fraction = atBottom ? 1 : range ? y / range : 0;
+      const headerHeight = topBar.offsetHeight;
+      const marker = headerHeight + Math.min(280, (height - headerHeight) * 0.28);
+
+      // A live refresh can replace section nodes. Read their current positions,
+      // including when a short final section can't reach the header.
+      let next = "home";
+      if (atBottom) {
+        next = "contact";
+      } else if (y > 0) {
+        for (const id of sectionIds) {
+          const section = document.getElementById(id);
+          if (section && section.getBoundingClientRect().top <= marker) next = id;
+        }
       }
-      const current = sections.filter((el) => el.getBoundingClientRect().top <= 125).at(-1);
-      setActive(current?.id ?? "home");
+
+      bar.style.setProperty("--progress", String(fraction));
+      bar.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
+      if (currentId !== next) {
+        currentId = next;
+        setActive(next);
+      }
     }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    observer.observe(topBar);
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    window.addEventListener("hashchange", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("pageshow", schedule);
+      window.removeEventListener("hashchange", schedule);
+    };
+  }, []);
+
+  useEffect(() => {
     const compact = window.matchMedia("(max-width: 990px), (max-width: 61.875rem)");
     const closeMenu = () => setOpen(false);
     compact.addEventListener("change", closeMenu);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      compact.removeEventListener("change", closeMenu);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    return () => compact.removeEventListener("change", closeMenu);
   }, []);
 
   return (
     <header
+      ref={header}
       className="site-header"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
@@ -93,6 +138,13 @@ export function Header() {
           <Mail size={17} /> <span>Contact us</span>
         </a>
       </div>
+      <div
+        ref={progress}
+        className="scroll-progress"
+        role="progressbar"
+        aria-label="Page scroll progress"
+        aria-valuenow={0}
+      />
     </header>
   );
 }

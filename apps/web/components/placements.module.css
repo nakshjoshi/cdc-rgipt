@@ -55,7 +55,7 @@
 .figures { display: flex; align-items: center; justify-content: space-between; margin: 30px 0 4px; gap: 10px }
 .figures strong { display: block; font-size: clamp(4rem, 5.6vw, 5.6rem); line-height: 1; letter-spacing: -.065em; font-weight: 620 }
 .figures p { font-size: clamp(1.05rem, 1.3vw, 1.25rem); font-weight: 590; letter-spacing: -.02em; margin-top: 10px }
-.rate { width: clamp(108px, 8.6vw, 136px); display: grid; place-items: center; flex: none }
+.rate { width: clamp(6.75rem, 8.6vw, 8.5rem); display: grid; place-items: center; flex: none }
 .rate svg, .rate span { grid-area: 1/1 }
 .rate svg { display: block; width: 100%; transform: rotate(-90deg) }
 .rate circle { fill: none; stroke: #ffffff36; stroke-width: 7 }
@@ -178,7 +178,8 @@
   .year svg:last-child { right: 8px }
   .summary { padding: 21px }
   .figures strong { font-size: 3.7rem }
-  .rate { width: 94px }
+  .rate { width: min(6.25rem, 38vw) }
+  .rate span { font-size: min(1.25rem, 7vw) }
   .metrics dt, .summary .date { font-size: .82rem }
   .summary .basis { font-size: .88rem }
   .archiveHeader { flex-wrap: wrap; row-gap: 0 }
@@ -189,4 +190,11 @@
   .archive li svg:first-child { width: 17px }
   .archive li svg:last-of-type { width: 14px }
   .archive small { font-size: .7rem }
+}
+@media (max-width: 21rem) {
+  .year svg:first-child, .actions a svg:last-child { display: none }
+  .year select { padding: 0 28px 0 8px }
+  .actions a { gap: 6px; font-size: .89rem }
+  .tableView th+th, .tableView td { padding-left: 4px }
+  .tableView table { font-size: min(.85rem, 5.2vw) }
 }
