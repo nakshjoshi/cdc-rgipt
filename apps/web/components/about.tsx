@@ -3,9 +3,10 @@ import { ArrowDown, ArrowUpRight, BriefcaseBusiness, CodeXml, Orbit } from "luci
 import { about, campuses, chairMessage, reasons } from "../content/about";
 import { chairMailbox, links, staff } from "../content/campus";
 import { Portrait } from "./portrait";
+import { StudentAchievements } from "./student-achievements";
 import styles from "./about.module.css";
 
-const icons = { disciplines: Orbit, industry: BriefcaseBusiness, teams: CodeXml };
+const icons = { disciplines: Orbit, computing: CodeXml, industry: BriefcaseBusiness };
 
 function ChairMessage() {
   const chair = staff.find((person) => person.email === chairMailbox);
@@ -35,18 +36,24 @@ function WhyRgipt() {
       <div className="wrap">
         <div className={styles.whyIntro}>
           <div>
-            <p className="eyebrow">For employers</p>
-            <h2 id="why-title">Why RGIPT?</h2>
+            <h2 id="why-title">About RGIPT</h2>
+            <a href={links.brochure} className="inline-link">
+              2026–27 placement brochure (PDF, 66 MB) <ArrowUpRight aria-hidden />
+            </a>
           </div>
-          <p>{about.why}</p>
+          <div>
+            <p>{about.institute}</p>
+            <p>{about.programmes}</p>
+          </div>
         </div>
+        <h3 className={styles.hire}>Why hire from RGIPT?</h3>
         <ul className={styles.reasons}>
           {reasons.map(({ theme, title, detail }) => {
             const Icon = icons[theme];
             return (
               <li key={theme}>
                 <Icon size={28} strokeWidth={1.7} aria-hidden />
-                <h3>{title}</h3>
+                <h4>{title}</h4>
                 <p>{detail}</p>
               </li>
             );
@@ -59,16 +66,13 @@ function WhyRgipt() {
 
 function CampusFacilities() {
   return (
-    <section id="facilities" className="section wrap" aria-labelledby="facilities-title">
-      <div className="heading-row">
-        <div>
-          <p className="eyebrow">Across RGIPT</p>
-          <h2 id="facilities-title">Facilities on campus</h2>
-        </div>
-        <a href={links.brochure} className="inline-link">
-          Placement brochure (PDF, 66 MB) <ArrowUpRight aria-hidden />
-        </a>
-      </div>
+    <section
+      id="facilities"
+      className={`section wrap ${styles.facilities}`}
+      aria-labelledby="facilities-title"
+    >
+      <p className="eyebrow">Computing and engineering</p>
+      <h2 id="facilities-title">Facilities on campus</h2>
       <ul className={styles.campuses}>
         {campuses.map((campus) => (
           <li key={campus.name}>
@@ -106,7 +110,10 @@ export function About() {
               Chairperson’s message <ArrowDown aria-hidden />
             </a>
             <a href="#why-rgipt" className="inline-link">
-              Why RGIPT? <ArrowDown aria-hidden />
+              About RGIPT <ArrowDown aria-hidden />
+            </a>
+            <a href="#achievements" className="inline-link">
+              Achievements <ArrowDown aria-hidden />
             </a>
             <a href="#facilities" className="inline-link">
               Campus facilities <ArrowDown aria-hidden />
@@ -116,6 +123,7 @@ export function About() {
         <ChairMessage />
       </div>
       <WhyRgipt />
+      <StudentAchievements />
       <CampusFacilities />
     </section>
   );

@@ -44,6 +44,8 @@ export function Header() {
         }
       }
 
+      // Show the official crest in the sticky bar once the full masthead has left the screen.
+      topBar.toggleAttribute("data-pinned", topBar.getBoundingClientRect().top <= 0);
       bar.style.setProperty("--progress", String(fraction));
       bar.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
       if (currentId !== next) {
@@ -103,10 +105,7 @@ export function Header() {
           aria-label="RGIPT Career Development Cell home"
         >
           <Image src="/images/rgipt.png" width={301} height={332} alt="" loading="eager" />
-          <span className="brand-name">
-            <strong>RGIPT</strong>
-            <span>Career Development Cell</span>
-          </span>
+          <strong>CDC</strong>
         </a>
         <button
           ref={toggle}

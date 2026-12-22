@@ -20,23 +20,45 @@ export const navigation = [
   { id: "team", title: "Team" },
 ];
 
-export const photos = [
-  {
-    src: "/images/academic-block.webp",
-    caption: "Academic block",
-    alt: "Sunlight on the columns of the Energy Institute, Bengaluru",
-  },
-  {
-    src: "/images/bengaluru.jpg",
-    caption: "Energy Institute",
-    alt: "Palm leaves above the Energy Institute Bengaluru entrance",
-  },
-  {
-    src: "/images/entrance.webp",
-    caption: "Campus entrance",
-    alt: "Front view of the academic building at RGIPT Bengaluru",
-  },
-];
+type CampusPhoto = { src: string; caption: string; alt: string; position: string };
+
+export type CampusMedia =
+  | { kind: "slideshow"; photos: [CampusPhoto, ...CampusPhoto[]]; intervalMs: number }
+  | { kind: "video"; src: string; poster: CampusPhoto };
+
+const academicBlock = {
+  src: "/images/campuses/bengaluru-academic-green.webp",
+  caption: "Bengaluru · Academic block",
+  alt: "AI-enhanced view of the Bengaluru academic block with sunlit columns and a green lawn",
+  position: "55% 58%",
+};
+
+// For a silent campus film, use { kind: "video", src: "/media/campus.mp4", poster: academicBlock }.
+export const campusMedia: CampusMedia = {
+  kind: "slideshow",
+  intervalMs: 8000,
+  photos: [
+    {
+      src: "/images/bengaluru.jpg",
+      caption: "Bengaluru · Energy Institute",
+      alt: "Palm leaves above the Energy Institute Bengaluru entrance",
+      position: "54% 100%",
+    },
+    {
+      src: "/images/campuses/jais-courtyard.webp",
+      caption: "Jais · Campus courtyard",
+      alt: "Students crossing the landscaped courtyard at RGIPT Jais",
+      position: "52% 64%",
+    },
+    {
+      src: "/images/campuses/jais-portico.webp",
+      caption: "Jais · Portico",
+      alt: "The curved façade and tall columns of the portico at RGIPT Jais",
+      position: "49% 46%",
+    },
+    academicBlock,
+  ],
+};
 
 export const hiringSteps = [
   {
@@ -155,15 +177,5 @@ export const jaisDepartmentCoordinators: Contact[] = [
     photo: "dhrubasish",
   },
 ];
-
-// The English edition starts partway through the bilingual PDF.
-export const bengaluruReport = {
-  season: "2024–25",
-  source: "https://www.rgipt.ac.in/pdf/Annual-Reports/2024-25.pdf#page=421",
-  printedPage: 138,
-  size: "153 MB",
-  eligible: 123,
-  placed: 79,
-};
 
 export const notices: { title: string; date: string; href: string }[] = [];

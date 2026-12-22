@@ -2,7 +2,6 @@ import { strict as assert } from "node:assert";
 import { existsSync } from "node:fs";
 import test from "node:test";
 import {
-  bengaluruReport,
   chairMailbox,
   jaisDepartmentCoordinators,
   staff,
@@ -46,14 +45,11 @@ test("Placement fields reconcile with each published student cohort", () => {
   }
 });
 
-test("The 2024–25 PDF rate stays distinct from the calculated rate and Bengaluru report", () => {
+test("The 2024–25 PDF rate stays distinct from the calculated rate", () => {
   const report = placementReports.find((r) => r.season === "2024–25");
   assert.equal(report.publishedRate, 74);
   assert.equal(percentage(report.placed, report.cohort), "73.4%");
   assert.equal(percentage(0, 0), "—");
-  if (bengaluruReport.season === report.season) {
-    assert.equal(percentage(bengaluruReport.placed, bengaluruReport.eligible), "64.2%");
-  }
 });
 
 test("Historic field totals match the employer rows in the original reports", () => {

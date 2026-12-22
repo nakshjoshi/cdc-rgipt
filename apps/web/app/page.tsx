@@ -1,21 +1,20 @@
 import Image from "next/image";
+import localFont from "next/font/local";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   FileText,
   GraduationCap,
   Mail,
   Phone,
-  ScrollText,
-  UsersRound,
 } from "lucide-react";
 import { Header } from "../components/header";
 import { About } from "../components/about";
 import { CampusGallery } from "../components/campus-gallery";
 import { Contact, Footer } from "../components/contact";
 import {
+  campusMedia,
   type Contact as DirectoryContact,
   hiringSteps,
   jaisDepartmentCoordinators,
@@ -26,31 +25,33 @@ import {
   staff,
 } from "../content/campus";
 import { Placements } from "../components/placements";
+import { PastRecruiters } from "../components/past-recruiters";
 import { PlacementHighlights } from "../components/placement-highlights";
 import { Portrait } from "../components/portrait";
 import { StudentDirectory } from "../components/student-directory";
 
-const quickLinks = [
-  {
-    label: "Placement brochure",
-    meta: "2026–27 · PDF, 66 MB",
-    icon: BookOpen,
-    href: links.brochure,
-  },
-  {
-    label: "Placement policy",
-    meta: "Bengaluru · 2025–26 · PDF",
-    icon: ScrollText,
-    href: links.policy,
-  },
-  {
-    label: "Student coordinators",
-    meta: "Bengaluru · By branch",
-    icon: GraduationCap,
-    href: "#student-coordinators",
-  },
-  { label: "CDC directory", meta: "People and contacts", icon: UsersRound, href: "#team" },
-];
+// Local subset for the institute name. Keep both languages as selectable text.
+const devanagari = localFont({
+  src: "./rgipt-devanagari.woff2",
+  weight: "600",
+  adjustFontFallback: false,
+});
+
+function Masthead() {
+  return (
+    <div className="masthead">
+      <a className="wrap institute" href={links.institute}>
+        <span lang="hi" className={devanagari.className}>
+          राजीव गांधी पेट्रोलियम <span>प्रौद्योगिकी संस्थान</span>
+        </span>
+        <Image src="/images/rgipt.png" width={301} height={332} alt="" loading="eager" />
+        <span lang="en">
+          Rajiv Gandhi Institute of <span>Petroleum Technology</span>
+        </span>
+      </a>
+    </div>
+  );
+}
 
 const studentLinks = [
   { label: "Placement policy", meta: "Bengaluru · 2025–26 · PDF", href: links.policy },
@@ -90,49 +91,25 @@ const hiringEmail =
 
 function Welcome() {
   return (
-    <>
-      <section className="hero wrap" aria-labelledby="welcome-title">
-        <div className="intro">
-          <p className="institute">Rajiv Gandhi Institute of Petroleum Technology</p>
-          <h1 id="welcome-title">
-            Career
-            <br />
-            <span>Development</span>
-            <br />
-            Cell<span className="period">.</span>
-          </h1>
-          <p className="lede">
-            From our Bengaluru office, we connect students across all RGIPT campuses with employers
-            for internships and full-time roles.
-          </p>
-          <div className="actions">
-            <a href="#recruiters" className="button primary">
-              Recruit at RGIPT <ArrowRight />
-            </a>
-            <a href="#students" className="button secondary">
-              <GraduationCap /> For students
-            </a>
-          </div>
-        </div>
-        <CampusGallery />
-      </section>
-      <nav className="wrap shortcuts" aria-label="Quick links">
-        {quickLinks.map(({ label, meta, icon: Icon, href }) => (
-          <a href={href} key={label}>
-            <Icon size={24} strokeWidth={1.7} />
-            <span>
-              {label}
-              <small>{meta}</small>
-            </span>
-            {href.startsWith("#") ? (
-              <ArrowDown className="shortcut-arrow" size={17} />
-            ) : (
-              <ArrowUpRight className="shortcut-arrow" size={17} />
-            )}
+    <section className="hero" aria-labelledby="welcome-title">
+      <div className="wrap hero-copy">
+        <p className="campus-name">RGIPT Bengaluru</p>
+        <h1 id="welcome-title">Career Development Cell</h1>
+        <p className="lede">
+          Connecting students across all RGIPT campuses with employers for internships and
+          placements.
+        </p>
+        <div className="hero-actions">
+          <a href="#recruiters" className="button primary">
+            Recruit at RGIPT <ArrowRight />
           </a>
-        ))}
-      </nav>
-    </>
+          <a href="#students" className="button secondary">
+            <GraduationCap /> For students
+          </a>
+        </div>
+      </div>
+      <CampusGallery media={campusMedia} />
+    </section>
   );
 }
 
@@ -303,7 +280,7 @@ function Team() {
         <div className="wrap section">
           <p className="eyebrow">Jais campus</p>
           <h2 id="jais-title">Internship contacts</h2>
-          <p className="body-copy">For first- and second-year B.Tech students at Jais.</p>
+          <p className="body-copy">For first-, second- and third-year B.Tech students at Jais.</p>
           <div className="internship-groups">
             <div>
               <h3>Internship committee</h3>
@@ -326,11 +303,13 @@ export default function Home() {
       <a href="#main" className="skip">
         Skip to content
       </a>
+      <Masthead />
       <Header />
       <main id="main">
         <Welcome />
         <About />
         <Recruiters />
+        <PastRecruiters />
         <Placements />
         <PlacementHighlights />
         <Students />

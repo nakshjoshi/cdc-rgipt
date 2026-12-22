@@ -6,7 +6,10 @@ export const about = {
     "Students can explore career paths with a counsellor, prepare for interviews and meet mentors from industry.",
   employers:
     "Employers work with the Bengaluru team to introduce roles, review applications and arrange interviews across RGIPT campuses.",
-  why: "RGIPT is an Institute of National Importance established by the Ministry of Petroleum and Natural Gas. Students combine engineering and computing with practical work in laboratories and industry.",
+  institute:
+    "The Government of India established RGIPT as an Institution of National Importance to serve the energy sector. The institute works with public sector oil companies and conducts teaching and research across Jais, Bengaluru and Sivasagar.",
+  programmes:
+    "Students pursue B.Tech., integrated dual degrees, M.Tech. and MBA programmes. Their work spans petroleum and chemical engineering, green energy, electric mobility and artificial intelligence.",
 };
 
 // Proposed copy only. Keep the status visible until the Chairperson approves the wording.
@@ -21,21 +24,21 @@ export const chairMessage = {
 export const reasons = [
   {
     theme: "disciplines",
-    title: "Energy and technology",
+    title: "Energy and process engineering",
     detail:
-      "Students tackle problems ranging from reservoir modelling and electric vehicle design to computer vision and data analysis.",
+      "Petroleum and chemical engineering students learn to model reservoirs, design chemical processes and evaluate renewable energy systems.",
+  },
+  {
+    theme: "computing",
+    title: "Computing and AI",
+    detail:
+      "Computer Science and Engineering (CSE) students build on algorithms, databases and operating systems through electives in cloud computing, computer vision and deep learning.",
   },
   {
     theme: "industry",
-    title: "Experience in industry",
+    title: "Research and industry experience",
     detail:
-      "Extended internships give students time to work on industry projects. Specialist courses bring engineers and researchers into the classroom.",
-  },
-  {
-    theme: "teams",
-    title: "Competitive programming",
-    detail:
-      "Four Computer Science and Engineering (CSE) teams competed in the ICPC Asia regional contests, including Kanpur and Amritapuri.",
+      "Students work with faculty on research projects, learn from industry specialists and apply their skills during extended internships.",
   },
 ] as const;
 
@@ -43,10 +46,10 @@ export const campuses = [
   {
     name: "Bengaluru",
     state: "Karnataka",
-    photo: "/images/academic-block.webp",
-    alt: "The columned entrance of the Energy Institute, Bengaluru, at sunset",
+    photo: "/images/campuses/bengaluru-it.webp",
+    alt: "Students at workstations in the Bengaluru IT laboratory",
     description:
-      "Students use MATLAB and ANSYS in the IT lab and study energy conversion and electric mobility in dedicated laboratories.",
+      "The IT lab provides MATLAB, ANSYS and COMSOL Multiphysics for modelling and simulation. Students can also work in renewable energy and electric vehicle labs.",
     link: "https://www.rgipt.ac.in/en/page/laboratories-eib",
     resource: "Explore laboratories",
   },
@@ -56,9 +59,9 @@ export const campuses = [
     photo: "/images/campuses/jais.webp",
     alt: "A walkway leading to the circular academic building at RGIPT Jais",
     description:
-      "Research labs, a computer centre and the central library support project work. The campus also has hostels, sports facilities and a gym.",
-    link: "https://rgipt.ac.in/en/page/infrastructure",
-    resource: "Explore the campus",
+      "Two programming labs run Linux and Windows for coursework and workshops. The high-performance computing cluster supports research in areas such as reservoir simulation and molecular dynamics.",
+    link: "https://rgipt.ac.in/article/en/centre-for-computation-and-information-system",
+    resource: "Explore computing facilities",
   },
   {
     name: "Sivasagar",
@@ -66,7 +69,7 @@ export const campuses = [
     photo: "/images/campuses/sivasagar.webp",
     alt: "Entrance gate of the RGIPT Sivasagar campus",
     description:
-      "Students practise engineering skills in the workshop, petroleum laboratory and computer lab. The campus also has a library and conference hall.",
+      "Students use the computer lab alongside the engineering workshop and petroleum laboratory. The library and conference hall support independent study and seminars.",
     link: "https://rgipt.ac.in/pdf/AEI/TP/TP-BROCHURE_2025-26.pdf#page=9",
     resource: "View facilities (PDF)",
   },

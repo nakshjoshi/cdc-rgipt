@@ -1,0 +1,91 @@
+.overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 6%;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 36px);
+  margin-top: clamp(26px, 3vw, 46px);
+}
+.highlights li {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.highlights strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.13rem;
+  font-weight: 620;
+  letter-spacing: -.025em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.highlights strong span {
+  color: var(--blue);
+  font-size: clamp(2rem, 3vw, 2.85rem);
+  letter-spacing: -.05em;
+  margin-right: 3px;
+}
+
+/* Stagger the two rows to keep the original panoramic and group photo proportions. */
+.photos {
+  display: grid;
+  grid-template-columns: 47fr 15fr 38fr;
+  grid-template-rows: minmax(0, 5fr) minmax(0, 7fr);
+  aspect-ratio: 1.65;
+  gap: clamp(6px, .8vw, 12px);
+}
+.photos img {
+  border-radius: clamp(8px, 1vw, 16px);
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  background: var(--mist);
+}
+.photos img:first-child, .photos img:last-child { grid-column: span 2 }
+
+.more {
+  margin-top: clamp(26px, 2.5vw, 40px);
+  border-block: 1px solid var(--line);
+}
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 17px;
+  color: var(--blue);
+  font-weight: 640;
+  cursor: pointer;
+  list-style: none;
+}
+.more summary::-webkit-details-marker { display: none }
+.more summary:hover { text-decoration: underline; text-underline-offset: 4px }
+.more[open] summary svg { transform: rotate(180deg) }
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 60px);
+  padding-block: 12px 30px;
+}
+.topics ul { list-style: disc; padding-inline-start: 1.1em; color: var(--text) }
+.topics li { margin-top: 12px; text-wrap: pretty }
+.topics li::marker { color: var(--green) }
+
+@media (max-width: 60rem) {
+  .topics { grid-template-columns: 1fr }
+  .overview { gap: 4% }
+  .highlights li { font-size: .94rem }
+}
+@media (max-width: 50rem) {
+  .overview { grid-template-columns: 1fr; gap: 26px }
+  .highlights li { padding-top: 12px }
+  .highlights strong { font-size: 1.02rem }
+}

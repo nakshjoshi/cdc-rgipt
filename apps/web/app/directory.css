@@ -196,7 +196,7 @@
 
 /* Jais internships */
 .internships { background: var(--mist) }
-.internships .body-copy { margin: 15px 0 0; max-width: none }
+.internships .body-copy { margin: 15px 0 0; max-width: none; text-wrap: balance }
 .internship-groups { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 5vw, 84px); margin-top: 42px }
 .internship-groups > div { display: flex; flex-direction: column }
 .internship-groups h3 { margin-bottom: 20px; font-size: 1.32rem }

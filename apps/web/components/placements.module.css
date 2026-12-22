@@ -115,14 +115,8 @@
 .archive li a { background: var(--surface); display: flex; gap: 12px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 13px; font-size: .97rem; font-weight: 640 }
 .archive li svg:first-child { color: var(--blue) }
 .archive li svg:last-of-type { color: var(--muted); margin-left: auto }
-.archive small, .campus small { display: block; font-size: .78rem; font-weight: 470; color: var(--text); margin-top: 2px }
+.archive small { display: block; font-size: .78rem; font-weight: 470; color: var(--text); margin-top: 2px }
 .archive li a:hover { border-color: var(--blue-border); background: var(--mist); color: var(--blue) }
-.campus { display: flex; align-items: center; gap: 16px; background: var(--mint); padding: 20px 25px; margin-top: 26px; border-radius: 15px }
-.campus > svg { color: var(--green) }
-.campus h3 { font-size: 1rem; letter-spacing: -.01em }
-.campus p { font-size: .92rem; margin-top: 4px }
-.campus a { display: flex; align-items: center; flex: none; margin-left: auto; color: var(--blue); font-size: .9rem; font-weight: 610; gap: 12px }
-.campus a:hover { text-decoration: underline; text-underline-offset: 4px }
 
 @media (max-width: 1200px) {
   .archive ul { grid-template-columns: repeat(3,minmax(0,1fr)) }
@@ -152,8 +146,6 @@
   .archive ul { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px }
   .archive li a { gap: 8px; padding: 12px; font-size: .91rem }
   .archive small { font-size: .72rem }
-  .campus { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px; padding: 20px }
-  .campus a { margin: 0; grid-column: 2; min-height: 44px }
   .tableView th+th, .tableView td { padding-left: 8px }
 }
 @media (max-width: 590px) {
@@ -185,7 +177,6 @@
   .archiveHeader { flex-wrap: wrap; row-gap: 0 }
   .archiveHeader h3 { font-size: 1.06rem }
   .archiveHeader a { white-space: nowrap }
-  .campus h3 { text-wrap: balance }
   .archive li a { padding: 12px 10px; gap: 6px }
   .archive li svg:first-child { width: 17px }
   .archive li svg:last-of-type { width: 14px }

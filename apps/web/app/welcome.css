@@ -1,0 +1,178 @@
+/* The institute name scrolls with the page. Only the navigation stays pinned. */
+.masthead { border-bottom: 1px solid var(--line) }
+.institute {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(16px, 1.6vw, 26px);
+  padding-block: clamp(12px, 1vw, 18px);
+  font-size: clamp(1.08rem, 1.5vw, 1.45rem);
+  font-weight: 665;
+  letter-spacing: -.027em;
+  line-height: 1.24;
+}
+.institute > span { width: fit-content }
+.institute span span { display: block }
+.institute [lang="hi"] {
+  justify-self: end;
+  text-align: right;
+  font-size: 1.05em;
+  letter-spacing: normal;
+  line-height: 1.32;
+  padding-top: .2em;
+}
+.institute img { width: clamp(64px, 5vw, 78px); height: auto }
+[data-theme="dark"] .institute img { padding: 4px; background: white; border-radius: 10px }
+
+.hero {
+  isolation: isolate;
+  position: relative;
+  background: #112946;
+  color: white;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(460px, 64svh, 730px);
+}
+.hero-copy {
+  align-self: center;
+  text-align: center;
+  padding-block: clamp(78px, 10svh, 124px) 36px;
+}
+.campus-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: white;
+  font-weight: 670;
+  text-transform: uppercase;
+  font-size: clamp(.83rem, 1.05vw, 1.02rem);
+  letter-spacing: .19em;
+}
+.campus-name::before, .campus-name::after { content: ""; width: 40px; height: 2px; background: #ffa657 }
+.hero h1 {
+  font-size: clamp(3rem, 5.65vw, 6rem);
+  letter-spacing: -.052em;
+  font-weight: 685;
+  line-height: 1.06;
+  margin: 20px 0;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px #04132a24;
+}
+.lede {
+  color: #f5f8ff;
+  font-size: clamp(1.06rem, 1.37vw, 1.3rem);
+  line-height: 1.55;
+  max-width: 56ch;
+  text-wrap: balance;
+  margin-inline: auto;
+}
+.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 32px }
+.hero-actions .button { min-width: 174px; border-radius: 10px }
+.hero-actions .primary { background: #1758e6 }
+.hero-actions .primary:hover { background: #0f47c2 }
+.hero-actions .secondary { color: #102649; background: white; border-color: white }
+.hero-actions .secondary:hover { color: #103aa3; background: #eaf2ff; border-color: #eaf2ff }
+
+.gallery-media { position: absolute; inset: 0; z-index: -1; overflow: hidden }
+.gallery-media img, .gallery-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 1.15s ease;
+}
+.gallery-media img[aria-hidden="true"] { opacity: 0 }
+/* Soften building lettering only where it competes with the heading. */
+.gallery-media:not(:has(video))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  backdrop-filter: blur(3px);
+  mask-image: radial-gradient(ellipse 55% 41% at 50% 39%, #000 28%, transparent 90%);
+}
+.gallery-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, #04142da6, transparent 78%),
+              linear-gradient(180deg, #071a3533, #0417348c 36%, #04163370 66%, #03152dc9);
+}
+.gallery figcaption {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-bottom: clamp(22px, 3.2svh, 38px);
+  gap: 12px;
+}
+.photo-caption, .gallery-controls, .slide-markers { display: flex; align-items: center; gap: 9px }
+.photo-caption { font-weight: 520; letter-spacing: .01em; font-size: .925rem; text-wrap: balance }
+.slide-markers { gap: 8px }
+.slide-markers span { width: 24px; height: 4px; border-radius: 4px; background: #ffffff69; transition: background .3s, width .3s }
+.slide-markers .current { background: white; width: 44px }
+.gallery-controls { grid-column: 3; justify-self: end }
+.gallery-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff80;
+  background: #071d3633;
+  border-radius: 50%;
+}
+.gallery-controls button:hover { background: white; color: #102649 }
+.gallery-controls button:first-child:not(:only-child) { margin-right: 8px }
+
+@media (max-width: 990px) {
+  .hero { min-height: clamp(450px, 60svh, 600px) }
+  .hero h1 { font-size: 6.55vw }
+}
+@media (max-width: 700px) {
+  .institute {
+    display: grid;
+    grid-template-columns: auto minmax(0, auto);
+    justify-content: center;
+    gap: 4px 14px;
+    font-size: clamp(.86rem, 2.8vw, 1.04rem);
+    line-height: 1.23;
+    letter-spacing: -.015em;
+  }
+  .institute img { grid-column: 1; grid-row: 1 / 3; width: clamp(48px, 11vw, 62px) }
+  .institute [lang="hi"] { justify-self: start; text-align: left; padding: 0; align-self: end }
+  .institute [lang="en"] { align-self: start }
+  .institute span span { display: inline }
+  .hero-copy { padding-block: 68px 40px }
+  .hero h1 { margin-block: 16px; font-size: clamp(2.55rem, 9vw, 3.7rem); max-width: 14ch; margin-inline: auto }
+  .hero .lede { font-size: 1rem; max-width: 42ch }
+  .gallery-media:not(:has(video))::before {
+    mask-image: linear-gradient(180deg, transparent 12%, #000 36%, #000 55%, transparent 72%);
+  }
+  .gallery-media::after {
+    background: linear-gradient(180deg, #071a3540, #041734cf 30%, #041633bd 56%, #04163385 76%, #03152dda);
+  }
+  .hero-actions { gap: 12px; margin-top: 26px }
+  .hero-actions .button { min-width: 0; font-size: .95rem; padding-inline: 16px; gap: 8px }
+  .gallery figcaption { grid-template-columns: 1fr auto; padding-bottom: 18px }
+  .gallery-controls { grid-column: 2; gap: 6px }
+  .gallery-controls button:first-child:not(:only-child) { margin-right: 0 }
+  .slide-markers { display: none }
+  .photo-caption { font-size: .82rem; gap: 6px }
+}
+@media (max-width: 560px) {
+  .institute > span { text-wrap: balance }
+  .hero { min-height: clamp(450px, 58svh, 560px) }
+  .campus-name { font-size: .77rem; gap: 12px }
+  .campus-name::before, .campus-name::after { width: 26px }
+  .hero h1 { font-size: 10.5vw }
+  .hero-actions .button { padding-inline: 12px; font-size: .9rem; gap: 7px }
+  .hero-actions .button svg { width: 17px }
+}
+@media (max-width: 370px) {
+  .institute { column-gap: 10px; font-size: .8rem }
+  .hero-actions { gap: 8px }
+  .hero-actions .button { font-size: .85rem; padding-inline: 10px }
+  .hero-actions .secondary svg { display: none }
+  .photo-caption { font-size: .76rem; min-height: 4.65em }
+}

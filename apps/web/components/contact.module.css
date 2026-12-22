@@ -1,95 +1,152 @@
-.contact { padding-block: clamp(58px, 6vw, 94px) }
-.columns {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(40px, 6vw, 100px);
-  margin-block: 34px;
+.contact, .footer {
+  --contact-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  --contact-gap: clamp(36px, 5.6vw, 90px);
 }
+.contact {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding-block: clamp(54px, 5vw, 84px);
+  row-gap: clamp(26px, 2.5vw, 40px);
+}
+.directory { align-self: end; margin-bottom: 2px }
+.directory:hover svg, .top:hover svg { transform: translateY(-3px) }
+.columns, .institute {
+  display: grid;
+  grid-template-columns: var(--contact-columns);
+  gap: var(--contact-gap);
+}
+.columns { grid-column: 1 / -1 }
 .office {
-  color: white;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(30px, 3.4vw, 55px);
+  align-items: start;
+  padding: clamp(28px, 3vw, 48px);
+  background: var(--mist);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(110deg, #072958 5%, #083376f2 51%, #0c3b83a8),
-    url("/images/academic-block.webp") right center/cover #092d61;
 }
-.office h3 { font-size: clamp(1.6rem, 2.1vw, 2.1rem); line-height: 1.15; letter-spacing: -.038em; text-wrap: balance }
-.office p { color: #e3edff; max-width: 42ch; margin: 14px 0 20px; line-height: 1.6 }
-.mailbox, .mailbox a, .phone, .actions, .identity, .portraits { display: flex; align-items: center }
-.mailbox { gap: 6px; color: var(--blue); font-weight: 570; letter-spacing: -.015em }
-.mailbox a, .phone { gap: 10px; min-height: 40px; overflow-wrap: anywhere }
-.phone { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 550 }
-.phone svg { color: var(--blue) }
-.office .mailbox { color: white; font-size: clamp(1.15rem, 1.6vw, 1.5rem) }
-.office .mailbox a svg { width: 1em; height: 1em }
-.mailbox button { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px }
-.mailbox button:hover { background: var(--selected) }
-.office button:hover { background: #ffffff21 }
-.mailbox button span { position: absolute; right: 0; bottom: 100%; white-space: nowrap; font-size: .82rem; letter-spacing: 0 }
-.mailbox button span:not(:empty) { background: var(--ink); color: var(--page); border-radius: 7px; padding: 6px 10px }
-.mailbox button span:global(.sr-only) { padding: 0 }
-.actions { gap: 12px clamp(18px, 2.2vw, 34px); margin-top: 34px; flex-wrap: wrap }
-.actions a:first-child { background: white; color: #10397c; min-height: 48px; padding: 10px 19px; border: 0 }
-.actions a:first-child:hover { background: #e4eeff }
-.actions a+a { display: inline-flex; gap: 7px; align-items: center; font-weight: 590; font-size: .95rem; min-height: 44px }
-.actions a+a:hover, .mailbox a:hover, .phone:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+.office h3 { font-size: clamp(1.55rem, 2.1vw, 2.1rem); line-height: 1.15; letter-spacing: -.038em; text-wrap: balance }
+.office p { max-width: 46ch; margin: 14px 0 15px; line-height: 1.6 }
+.office .share { margin-top: 22px; min-height: 48px; padding: 10px 20px }
+
 .leadership { align-self: center }
-.group+.group { margin-top: 21px; border-top: 1px solid var(--line); padding-top: 26px }
-.identity { gap: 16px; margin-bottom: 9px }
+.group {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: center;
+  justify-items: start;
+}
+.group + .group { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 24px }
 .identity h3 { font-size: 1.22rem; letter-spacing: -.025em }
 .identity p { margin-top: 2px; font-size: .96rem; text-wrap: balance }
-.portraits { --portrait-size: 50px }
-.portraits span+span { margin-left: -14px; box-shadow: 0 0 0 3px var(--page) }
-.address { display: flex; align-items: center; gap: 16px; padding-block: 26px 0; border-top: 1px solid var(--line); font-style: normal }
-.address>svg { color: var(--green) }
-.address strong { font-weight: 650 }
-.address span { color: var(--text); margin-left: 18px; font-size: .96rem }
-.address a { margin-left: auto; flex: none }
-.footer { background: #0b2145; color: #ecf3ff }
-.footer div, .footer a { display: flex; align-items: center; gap: 8px }
-.footer div { justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-block: 18px; font-size: .9rem }
-.footer a { min-height: 44px }
+.portraits { display: flex; align-items: center; --portrait-size: 50px }
+.portraits span + span { margin-left: -14px; box-shadow: 0 0 0 3px var(--page) }
+.portraits:has(span:only-child) { --portrait-size: 58px }
+.mailbox, .phone, .mailbox a { display: flex; align-items: center; gap: 9px; min-height: 44px; min-width: 0 }
+.mailbox, .phone { grid-column: 2; font-weight: 570; letter-spacing: -.015em; max-width: 100% }
+.mailbox { color: var(--blue); gap: 6px; margin-top: 6px }
+.mailbox a { overflow-wrap: anywhere }
+.phone { font-variant-numeric: tabular-nums }
+.phone svg { color: var(--blue) }
+.office .mailbox { font-size: clamp(1.12rem, 1.48vw, 1.38rem); font-weight: 640; margin: 0 }
+.office .mailbox a svg { width: 1em; height: 1em }
+.mailbox button {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.mailbox button:hover { background: var(--selected) }
+.mailbox button span { position: absolute }
+.mailbox button span:not(:empty):not(:global(.sr-only)) {
+  bottom: 100%;
+  right: 0;
+  white-space: nowrap;
+  font-size: .82rem;
+  letter-spacing: 0;
+  background: var(--ink);
+  color: var(--page);
+  border-radius: 7px;
+  padding: 6px 10px;
+}
+.mailbox a:hover, .phone:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 4px }
 
-@media (max-width: 1040px) {
-  .columns { gap: 36px; grid-template-columns: 1.15fr 1fr }
-  .address span { display: block; margin: 3px 0 0 }
-  .actions { gap: 10px 16px; margin-top: 23px }
-  .actions a:first-child { padding-inline: 14px }
+.footer { background: #0b2145; color: #fff }
+.institute { padding-block: clamp(30px, 3vw, 48px); align-items: center }
+.brand, .address, .links, .links a { display: flex; align-items: center }
+.brand { gap: 18px }
+.brand img { width: 62px; height: auto; border-radius: 10px; padding: 4px; background: white }
+.brand strong { font-size: 1.22rem; letter-spacing: -.025em; font-weight: 660 }
+.footer p { color: #c5d4ec; font-size: .93rem; margin-top: 4px }
+.address { gap: 12px; align-items: flex-start; font-style: normal }
+.address svg { color: #66dab2; margin-top: 2px }
+.address strong { font-weight: 630 }
+.links {
+  gap: 30px;
+  padding-block: 11px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid #ffffff30;
+  font-size: .9rem;
+  font-weight: 550;
+}
+.links a { gap: 7px; min-height: 44px }
+.links svg { transition: transform .2s }
+.links a[href^="https"]:hover svg { transform: translate(2px,-2px) }
+.top { margin-left: auto }
+
+@media (max-width: 1080px) {
+  .contact, .footer { --contact-columns: repeat(2, minmax(0, 1fr)); --contact-gap: 36px }
+  .group { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px }
+  .mailbox, .phone { grid-column: 1 / -1 }
+  .office p { font-size: .96rem }
+  .portraits:has(span:only-child) { --portrait-size: 50px }
 }
 @media (max-width: 820px) {
-  .columns { grid-template-columns: 1fr; margin-block: 22px 28px }
-  .office p { max-width: 54ch }
-  .office { padding: 36px }
-  .leadership { display: grid; gap: 28px; grid-template-columns: 1fr 1.15fr }
-  .group+.group { margin: 0; border-top: 0; padding: 0 }
+  .contact, .footer { --contact-columns: minmax(0, 1fr); --contact-gap: 28px }
+  .office p { max-width: 55ch }
+  .leadership { display: grid; gap: 20px; grid-template-columns: 1fr 1.15fr; align-items: start }
+  .group + .group { margin: 0; border: 0; padding: 0 }
   .mailbox { font-size: .91rem }
+  .institute { gap: 24px }
 }
-@media (max-width: 760px) {
-  .contact > div:first-child { gap: 6px }
-  .columns { margin-top: 12px; gap: 32px }
+@media (max-width: 740px) {
+  .contact { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding-block: 52px 36px; reading-flow: grid-rows }
+  .directory { grid-row: 3; justify-self: start; margin: 0 }
   .leadership { display: block }
-  .group+.group { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 22px }
+  .group + .group { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 20px }
   .identity h3 { font-size: 1.13rem }
   .identity p { font-size: .92rem }
-  .office { padding: 28px 23px }
-  .office p { margin-bottom: 14px }
+  .office { padding: 26px 22px }
+  .office p { margin-block: 12px 8px }
   .office .mailbox { font-size: 1.08rem }
-  .actions { margin-top: 18px }
-  .actions a:first-child { width: 100% }
-  .actions a+a { margin: auto }
-  .address { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 6px 12px }
-  .address a { grid-column: 2; margin: 0; justify-self: start }
-  .footer div { font-size: .86rem; gap: 8px }
-  .mailbox button, .mailbox a, .phone { min-height: 44px }
+  .office .share { margin-top: 16px }
+  .brand { gap: 14px }
+  .brand img { width: 52px }
+  .brand strong { font-size: 1.08rem }
+  .footer p { font-size: .88rem; line-height: 1.45 }
+  .links { gap: 20px; font-size: .875rem }
+}
+@media (max-width: 500px) {
+  .office .share { width: 100% }
+  .top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .top { width: 44px; flex: none; justify-content: center; border: 1px solid #ffffff50; border-radius: 50% }
 }
 @media (max-width: 380px) {
-  .office { padding: 24px 18px }
+  .office { padding: 22px 16px }
   .office .mailbox { font-size: 1rem }
-  .office .mailbox a svg { width: 17px; height: 17px }
-  .mailbox { font-size: .84rem; gap: 0 }
+  .mailbox { font-size: .85rem; gap: 0 }
   .mailbox a { gap: 6px }
   .portraits { --portrait-size: 42px }
-  .identity { gap: 12px }
+  .group { column-gap: 12px }
+  .links { gap: 10px; font-size: .82rem }
+  .links a { gap: 4px }
+}
+@media (max-width: 340px) {
+  .links { gap: 18px }
+  .links a[href^="https"] svg { display: none }
+  .identity h3 { font-size: 1.02rem }
 }

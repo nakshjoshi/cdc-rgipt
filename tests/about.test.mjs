@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { campuses, chairMessage, reasons } from "../apps/web/content/about.ts";
-import { navigation } from "../apps/web/content/campus.ts";
+import { campusMedia, navigation } from "../apps/web/content/campus.ts";
 
 test("About appears between the welcome and recruiter sections", () => {
   assert.deepEqual(
@@ -17,9 +17,22 @@ test("The proposed Chairperson’s message is marked for review", () => {
   assert.ok(chairMessage.paragraphs.every((text) => text.trim()));
 });
 
-test("Why RGIPT distinguishes the department example from institute-wide information", () => {
-  const teams = reasons.find((reason) => reason.theme === "teams");
-  assert.match(teams.detail, /CSE/);
+test("The campus backdrop has a local photo even when a video cannot play", () => {
+  const photos = campusMedia.kind === "slideshow" ? campusMedia.photos : [campusMedia.poster];
+  assert.ok(photos.length);
+  for (const photo of photos) {
+    assert.ok(photo.alt && photo.caption);
+    assert.ok(existsSync(new URL("../apps/web/public" + photo.src, import.meta.url)));
+  }
+});
+
+test("Hiring covers energy and CSE, with campus-specific facilities", () => {
+  const text = reasons.map(({ title, detail }) => title + " " + detail).join(" ");
+  for (const subject of ["energy", "chemical", "petroleum", "CSE"]) {
+    assert.match(text, new RegExp(subject, "i"));
+  }
+  assert.match(campuses.find((site) => site.name === "Jais").description, /programming/i);
+  assert.match(campuses.find((site) => site.name === "Bengaluru").description, /IT lab/i);
 });
 
 test("Campus facilities have distinct local photographs and official source links", () => {

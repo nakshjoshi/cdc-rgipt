@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { initialTheme } from "./theme";
 import "./globals.css";
+import "./welcome.css";
 import "./directory.css";
 
 const dmSans = localFont({
