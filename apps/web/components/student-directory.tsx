@@ -72,7 +72,7 @@ export function StudentDirectory() {
       aria-labelledby="coordinators-title"
     >
       <div className="heading-row">
-        <h3 id="coordinators-title">Bengaluru student coordinators</h3>
+        <h2 id="coordinators-title">Bengaluru student coordinators</h2>
         <div className="directory-search">
           <Search size={19} />
           <input

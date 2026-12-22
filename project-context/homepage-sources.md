@@ -1,4 +1,6 @@
-# Public homepage review
+# Public website review
+
+The [route and content guide](../CDC-PLAN.md#public-routes-and-ownership) maps the sections to their current pages. Home includes About and student achievements. Recruiters includes facilities. Placement figures and posters live on Placements.
 
 These changes apply to the original Next.js site under `apps/web`. It remains separate from the Phase 4 CMS and preview. Use [About content](../apps/web/content/about.ts) to revise the copy and [campus contacts](../apps/web/content/campus.ts) to update the directory.
 

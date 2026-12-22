@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { RecruiterLogos } from "./recruiter-logos";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { featuredTechnology, pastRecruiters } from "../content/past-recruiters";
@@ -179,20 +179,7 @@ export function PastRecruiters() {
         >
           {groups.map((items, index) => (
             <ul className={styles.grid} role="list" key={index} aria-hidden={index !== page}>
-              {items.map(({ logo, name }) => (
-                <li key={name} title={name}>
-                  {logo ? (
-                    <Image
-                      src={`/images/recruiters/${logo}.webp`}
-                      width={132}
-                      height={60}
-                      alt={name}
-                    />
-                  ) : (
-                    <span>{name}</span>
-                  )}
-                </li>
-              ))}
+              <RecruiterLogos recruiters={items} />
             </ul>
           ))}
         </div>

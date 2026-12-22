@@ -204,7 +204,7 @@ export function PlacementExplorer() {
       <div className={styles.header}>
         <div>
           <p className="eyebrow">Career outcomes</p>
-          <h2 id="placements-title">Placement statistics</h2>
+          <h1 id="placements-title">Placement statistics</h1>
         </div>
         <div className={styles.actions}>
           <label className={styles.year}>
@@ -241,7 +241,7 @@ export function PlacementExplorer() {
         <ReportSummary report={report} />
         <div className={styles.analysis}>
           <div className={styles.chartHeader}>
-            <h3>Placements by field</h3>
+            <h2>Placements by field</h2>
             <div className={styles.switcher} role="group" aria-label="View placements by field">
               <button
                 type="button"

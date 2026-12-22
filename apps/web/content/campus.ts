@@ -12,12 +12,12 @@ export const links = {
 };
 
 export const navigation = [
-  { id: "home", title: "Home" },
-  { id: "about", title: "About" },
-  { id: "recruiters", title: "Recruiters" },
-  { id: "placements", title: "Placements" },
-  { id: "students", title: "Students" },
-  { id: "team", title: "Team" },
+  { id: "home", href: "/", title: "Home" },
+  { id: "about", href: "/#about", title: "About" },
+  { id: "recruiters", href: "/recruiters", title: "Recruiters" },
+  { id: "placements", href: "/placements", title: "Placements" },
+  { id: "students", href: "/students", title: "Students" },
+  { id: "team", href: "/team", title: "Team" },
 ];
 
 type CampusPhoto = { src: string; caption: string; alt: string; position: string };

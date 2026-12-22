@@ -4,18 +4,21 @@
 
 The Career Development Cell serves all RGIPT campuses from its Bengaluru office. Employers should be able to send an internship or a full-time opening to the CDC. Students should find the correct policy, forms, training information and people to contact. Use the shared office email as the stable point of contact when student coordinators change.
 
-## Page order and ownership
+## Public routes and ownership
 
-| Section | What the visitor sees | Maintenance |
+The welcome page explains who the CDC serves. Visitors can go straight to the task they came for using the main navigation. The [shared layout](apps/web/app/layout.tsx) owns the masthead, navigation, skip link and footer.
+
+| Destination | Content | Maintenance |
 | --- | --- | --- |
-| Welcome | Institute identity, full-colour photographs of Bengaluru and two actions for employers and students | CDC office reviews the copy and images annually |
-| Quick links | Brochure, Bengaluru placement policy, student coordinators and the CDC directory | Check the PDF size, language, year and scope every time a document changes |
-| Recruiters | How to submit an opening, arrange a talk, interview candidates and confirm offers | Placement officers verify the process, mailbox and any changes to the recruitment channel |
-| Placement outcomes | Year selector, chart or table by field, PDF archive and separate Bengaluru snapshot | Placement officer reconciles each report, CDC leadership signs off |
-| Placement highlights | Class of 2027 announcements, including internships with pre-placement offers | CDC staff check the source, wording, consent and poster before adding a slide |
-| Student resources | Policy, registration links, counselling and time-sensitive announcements | CDC staff confirm applicable forms and remove closed notices at expiry |
-| Team | CDC staff and student coordinators, followed by a separate Jais internship directory | CDC office reviews at every change of role or term |
-| Contact | Hiring and student enquiries, leadership inboxes, mobile contact, Bengaluru address and map | Verify shared inboxes and phone labels on each staff change |
+| [Home](apps/web/app/page.tsx) · `/` | Campus gallery, employer and student actions, introduction, selected past recruiters and contact details | Review the gallery annually. The first 12 employers come from the full directory in display order. |
+| About · `/#about` | CDC services, Chairperson’s draft, About RGIPT, reasons to hire and student achievements | Keep the draft label until the Chairperson approves the copy. Maintain examples across departments in one place. |
+| [Recruiters](apps/web/app/recruiters/page.tsx) · `/recruiters` | Share a role, brochure, recruitment process, employer directory and campus facilities | Placement officers verify the process and brochure. Maintain the campus labels with the photographs. |
+| [Placements](apps/web/app/placements/page.tsx) · `/placements` | Dated institute figures, field charts and tables, report archive and placement highlights | Verify each report and the consent for every poster. Keep the figures on this page. |
+| [Students](apps/web/app/students/page.tsx) · `/students` | Placement policy, registration forms, counselling, notices and Bengaluru coordinator directory | Verify the policy year and campus. Update the roster each term and remove expired notices. |
+| [Team](apps/web/app/team/page.tsx) · `/team` | Bengaluru staff, Jais internship contacts and a link to student coordinators | Check appointments and contacts whenever a role changes. |
+| Contact us · `/#contact` | Office and leadership inboxes, one named phone line per Vice-Chairperson and a link to the team | Edit staff records once in [campus.ts](apps/web/content/campus.ts). Check the mobile and faculty office labels. |
+
+The [header](apps/web/components/header.tsx) maps old Home bookmarks to the new pages. For example, `/#facilities` opens `/recruiters#facilities` and `/#student-coordinators` opens `/students#student-coordinators`. Browsers handle fragments locally, so these compatibility links require JavaScript. Share the new URLs directly. The short-lived `/about` path redirects to `/#about`.
 
 ## Updating placement reports
 
@@ -47,7 +50,7 @@ Each entry in [highlights.ts](apps/web/content/highlights.ts) points to a full s
 
 Keep the scope visible on each campus-specific policy, report and directory.
 
-1. **Placement updates.** The [2024–25 annual report](https://www.rgipt.ac.in/pdf/Annual-Reports/2024-25.pdf#page=421) lists 123 eligible students and 79 placed at Bengaluru on printed page 138. The page calculates 64.2% from these counts. When a newer campus report is approved, update the year, both counts, PDF link, printed page and file size together in `bengaluruReport`. Leave recruiter counts out until Bengaluru figures are confirmed.
+1. **Placement updates.** The [2024–25 annual report](https://www.rgipt.ac.in/pdf/Annual-Reports/2024-25.pdf#page=421) lists Bengaluru data separately on printed page 138. The campus-only card was retired. Keep the public results based on the institute placement reports.
 2. **Notices.** Add approved titles, dates and public links to `notices`. Use Indian Standard Time for deadlines. Currently the team must remove expired notices manually. The future CMS should do that automatically.
 3. **Student coordinators.** Update the [Bengaluru roster](apps/web/content/coordinators.ts) each term. Match approved contacts by institute email. Keep department and branch separate even when they share a name. The CDC confirmed Chemical Engineering for the five blank branch entries. Include only approved phone numbers and RGIPT addresses. Set `photo` to an approved local WebP path such as `students/first-last` without the extension. Omit it for a neutral avatar when identity or photo approval is uncertain.
 4. **Documents.** The brochure linked by the Bengaluru site is labelled 2026–27. It contains material for more than one programme or campus. The Bengaluru placement policy reviewed is labelled 2025–26. Replace the policy link and its visible year together when CDC issues the next document. Check the forms with CDC before promoting them as current.

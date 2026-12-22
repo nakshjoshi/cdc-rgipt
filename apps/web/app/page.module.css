@@ -1,0 +1,7 @@
+.recruiters { background: var(--mist); padding-block: calc(var(--section) * .78) }
+.recruiters ul { margin-top: 32px }
+
+@media (max-width: 760px) {
+  .recruiterHeading { gap: 6px }
+  .recruiters ul { margin-top: 16px }
+}

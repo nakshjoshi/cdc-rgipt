@@ -9,7 +9,7 @@
   row-gap: clamp(26px, 2.5vw, 40px);
 }
 .directory { align-self: end; margin-bottom: 2px }
-.directory:hover svg, .top:hover svg { transform: translateY(-3px) }
+.top:hover svg { transform: translateY(-3px) }
 .columns, .institute {
   display: grid;
   grid-template-columns: var(--contact-columns);
@@ -44,12 +44,22 @@
 .portraits { display: flex; align-items: center; --portrait-size: 50px }
 .portraits span + span { margin-left: -14px; box-shadow: 0 0 0 3px var(--page) }
 .portraits:has(span:only-child) { --portrait-size: 58px }
-.mailbox, .phone, .mailbox a { display: flex; align-items: center; gap: 9px; min-height: 44px; min-width: 0 }
+.mailbox, .mailbox a { display: flex; align-items: center; gap: 9px; min-height: 44px; min-width: 0 }
 .mailbox, .phone { grid-column: 2; font-weight: 570; letter-spacing: -.015em; max-width: 100% }
 .mailbox { color: var(--blue); gap: 6px; margin-top: 6px }
 .mailbox a { overflow-wrap: anywhere }
-.phone { font-variant-numeric: tabular-nums }
-.phone svg { color: var(--blue) }
+.phone {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  padding-block: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.line { display: flex; align-items: flex-start; gap: 9px }
+.line svg { color: var(--blue); margin-top: 4px }
+.phone small { padding-left: 26px; color: var(--text); font-weight: 500 }
+.number, .name { display: inline-block }
+.name { color: var(--text); font-size: .91rem; font-weight: 480; margin-left: 2px }
 .office .mailbox { font-size: clamp(1.12rem, 1.48vw, 1.38rem); font-weight: 640; margin: 0 }
 .office .mailbox a svg { width: 1em; height: 1em }
 .mailbox button {

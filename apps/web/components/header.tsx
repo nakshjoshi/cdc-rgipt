@@ -1,26 +1,59 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Mail, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "../content/campus";
 import { ThemeToggle } from "./theme-toggle";
 
-const sectionIds = [...navigation.map(({ id }) => id), "contact"];
+// Fragments from the original single-page site never reach the server.
+const oldBookmarks = new Map([
+  ...navigation
+    .filter(({ href }) => href !== "/" && !href.includes("#"))
+    .map(({ id, href }) => [id, href] as const),
+  ["facilities", "/recruiters#facilities"],
+  ["past-recruiters", "/recruiters#past-recruiters"],
+  ["placement-highlights", "/placements#placement-highlights"],
+  ["student-coordinators", "/students#student-coordinators"],
+  ["jais-internships", "/team#jais-internships"],
+]);
+
+// Next can preserve the scroll offset when a link targets the current page.
+function returnToTop(event: { preventDefault(): void }) {
+  event.preventDefault();
+  if (window.location.hash) {
+    window.history.pushState(null, "", window.location.pathname + window.location.search);
+  }
+  window.scrollTo({ top: 0 });
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const pathname = usePathname();
+  const [homeLocation, setHomeLocation] = useState("/");
+  const active = pathname === "/" ? homeLocation : pathname;
   const header = useRef<HTMLElement>(null);
   const progress = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    function followBookmark() {
+      const destination = oldBookmarks.get(window.location.hash.slice(1));
+      if (destination) window.location.replace(destination);
+    }
+    followBookmark();
+    window.addEventListener("hashchange", followBookmark);
+    return () => window.removeEventListener("hashchange", followBookmark);
+  }, [pathname]);
 
   useEffect(() => {
     const bar = progress.current!;
     const topBar = header.current!;
     const root = document.documentElement;
     let frame = 0;
-    let currentId = "";
 
     function update() {
       frame = 0;
@@ -29,29 +62,20 @@ export function Header() {
       const y = Math.max(0, window.scrollY);
       const atBottom = range > 0 && y >= range - 1;
       const fraction = atBottom ? 1 : range ? y / range : 0;
-      const headerHeight = topBar.offsetHeight;
-      const marker = headerHeight + Math.min(280, (height - headerHeight) * 0.28);
-
-      // A live refresh can replace section nodes. Read their current positions,
-      // including when a short final section can't reach the header.
-      let next = "home";
-      if (atBottom) {
-        next = "contact";
-      } else if (y > 0) {
-        for (const id of sectionIds) {
-          const section = document.getElementById(id);
-          if (section && section.getBoundingClientRect().top <= marker) next = id;
-        }
+      if (pathname === "/") {
+        const headerHeight = topBar.offsetHeight;
+        const marker = headerHeight + Math.min(280, (height - headerHeight) * 0.28);
+        const about = document.getElementById("about")?.getBoundingClientRect();
+        const contact = document.getElementById("contact")?.getBoundingClientRect();
+        if (contact && (atBottom || contact.top <= marker)) setHomeLocation("/#contact");
+        else if (about && about.top <= marker && about.bottom > marker) setHomeLocation("/#about");
+        else setHomeLocation("/");
       }
 
       // Show the official crest in the sticky bar once the full masthead has left the screen.
       topBar.toggleAttribute("data-pinned", topBar.getBoundingClientRect().top <= 0);
       bar.style.setProperty("--progress", String(fraction));
       bar.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
-      if (currentId !== next) {
-        currentId = next;
-        setActive(next);
-      }
     }
 
     function schedule() {
@@ -74,7 +98,7 @@ export function Header() {
       window.removeEventListener("pageshow", schedule);
       window.removeEventListener("hashchange", schedule);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const compact = window.matchMedia("(max-width: 990px), (max-width: 61.875rem)");
@@ -98,15 +122,17 @@ export function Header() {
       }}
     >
       <div className="wrap header-inner">
-        <a
-          href="#home"
+        <Link
+          prefetch={false}
+          href="/"
           className="brand"
+          onNavigate={pathname === "/" ? returnToTop : undefined}
           onClick={() => setOpen(false)}
           aria-label="RGIPT Career Development Cell home"
         >
           <Image src="/images/rgipt.png" width={301} height={332} alt="" loading="eager" />
           <strong>CDC</strong>
-        </a>
+        </Link>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -118,26 +144,31 @@ export function Header() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="main-nav" aria-label="Main navigation" className={open ? "expanded" : ""}>
-          {navigation.map(({ id, title }) => (
-            <a
-              href={"#" + id}
+          {navigation.map(({ id, title, href }) => (
+            <Link
+              prefetch={false}
+              href={href}
               key={id}
               onClick={() => setOpen(false)}
-              aria-current={active === id ? "location" : undefined}
+              onNavigate={pathname === href ? returnToTop : undefined}
+              aria-current={
+                active === href ? (href.includes("#") ? "location" : "page") : undefined
+              }
             >
               {title}
-            </a>
+            </Link>
           ))}
           <ThemeToggle />
         </nav>
-        <a
-          href="#contact"
+        <Link
+          prefetch={false}
+          href="/#contact"
           className="contact-button"
-          aria-current={active === "contact" ? "location" : undefined}
+          aria-current={active === "/#contact" ? "location" : undefined}
           onClick={() => setOpen(false)}
         >
           <Mail size={17} /> <span>Contact us</span>
-        </a>
+        </Link>
       </div>
       <div
         ref={progress}

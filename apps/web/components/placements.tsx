@@ -13,7 +13,7 @@ export function Placements() {
       <PlacementExplorer />
       <div className={styles.archive}>
         <div className={styles.archiveHeader}>
-          <h3>Placement reports</h3>
+          <h2>Placement reports</h2>
           <a href={placementIndex} className="inline-link">
             RGIPT archive <ArrowUpRight />
           </a>

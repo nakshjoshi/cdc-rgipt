@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { chairMailbox, links, office, staff, viceChairMailbox } from "../content/campus";
 import { Mailbox } from "./mailbox";
 import { Portrait } from "./portrait";
@@ -7,7 +8,7 @@ import styles from "./contact.module.css";
 
 function Leadership({ title, email }: { title: string; email: string }) {
   const members = staff.filter((person) => person.email === email);
-  const mobile = members.length === 1 && members[0].phones?.find((p) => p.label === "Mobile");
+  const shared = members.length > 1;
 
   return (
     <div className={styles.group}>
@@ -18,16 +19,30 @@ function Leadership({ title, email }: { title: string; email: string }) {
       </div>
       <div className={styles.identity}>
         <h3>{title}</h3>
-        <p>{members.map((person) => person.name).join(" and ")}</p>
+        {!shared && <p>{members[0]?.name}</p>}
       </div>
       <Mailbox email={email} />
-      {mobile && (
-        <a className={styles.phone} href={`tel:${mobile.number.replaceAll(" ", "")}`}>
-          <Phone size={17} aria-hidden />
-          <span className="sr-only">Call {members[0].name} on mobile</span>
-          {mobile.number}
-        </a>
-      )}
+      {members.map((person) => {
+        const phone = person.phones?.find(({ label }) => label === "Mobile") ?? person.phones?.[0];
+        if (!phone) return null;
+        return (
+          <a
+            key={person.name}
+            className={styles.phone}
+            href={`tel:${phone.number.replaceAll(" ", "")}`}
+            aria-label={`Call ${person.name}, ${phone.label}, ${phone.number}`}
+          >
+            {shared && <small>{phone.label}</small>}
+            <span className={styles.line}>
+              <Phone size={17} aria-hidden />
+              <span>
+                <span className={styles.number}>{phone.number}</span>{" "}
+                {shared && <span className={styles.name}>({person.name})</span>}
+              </span>
+            </span>
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -39,9 +54,9 @@ export function Contact({ hiringEmail }: { hiringEmail: string }) {
         <p className="eyebrow">Bengaluru office</p>
         <h2 id="contact-title">Contact the CDC</h2>
       </div>
-      <a href="#team" className={`inline-link ${styles.directory}`}>
-        Full team directory <ArrowUp aria-hidden />
-      </a>
+      <Link href="/team" prefetch={false} className={`inline-link ${styles.directory}`}>
+        Full team directory <ArrowRight aria-hidden />
+      </Link>
       <div className={styles.columns}>
         <div className={styles.office}>
           <h3>Placements and internships</h3>

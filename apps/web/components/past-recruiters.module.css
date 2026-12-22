@@ -75,6 +75,9 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: #91a9ca #f0f4fa;
+}
+.featured { overflow: hidden }
+.track, .featured {
   border: 1px solid #dce4ee;
   border-radius: 18px;
   /* White mattes and transparent logos share a neutral surface in both themes. */

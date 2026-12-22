@@ -3,14 +3,25 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-test("Bilingual homepage, campus media, section links and placement archive", async (t) => {
+test("Public routes, old bookmarks, responsive navigation and directory interactions", async (t) => {
   const browser = await chromium.launch({ channel: process.env.CDC_BROWSER || "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce", colorScheme: "light" });
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(12000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(process.env.CDC_WEB_URL ?? "http://localhost:3000/", { timeout: 30000 });
+  const base = process.env.CDC_WEB_URL ?? "http://localhost:3000/";
+  const visit = async (path) => page.goto(new URL(path, base).href, { timeout: 30000 });
+  const checkRoute = async (path, heading) => {
+    await page.waitForURL((url) => url.pathname === path);
+    await page.getByRole("heading", { level: 1, name: heading, exact: true }).waitFor();
+    assert.equal(await page.locator("h1").count(), 1);
+    await page
+      .locator(`#main-nav a[href="${path}"][aria-current="page"]`)
+      .waitFor({ state: "attached" });
+    assert.match(await page.title(), /RGIPT/);
+  };
+  await visit("/");
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator('[lang="hi"]').count(), 1);
   const brand = page.getByRole("link", { name: "RGIPT Career Development Cell home" });
@@ -45,18 +56,62 @@ test("Bilingual homepage, campus media, section links and placement archive", as
     await gallery.getByRole("button", { name: "Play slideshow" }).click();
     await gallery.getByRole("button", { name: "Pause slideshow" }).click();
   }
+  await checkRoute("/", "Career Development Cell");
+  assert.equal(
+    await page
+      .locator(
+        "#past-recruiters, #student-coordinators, #placement-highlights, #team, #placement-summary, #facilities",
+      )
+      .count(),
+    0,
+  );
+  assert.equal(await page.locator("#selected-recruiters li").count(), 12);
+  assert.equal(await page.locator('#selected-recruiters img[alt="KnowBe4"]').count(), 1);
+  for (const id of ["about", "chairperson", "why-rgipt", "why-hire", "achievements"]) {
+    assert.equal(await page.locator("#" + id).count(), 1);
+  }
+
+  await page.locator('.hero a[href="/students"]').click();
+  await checkRoute("/students", "Prepare for placements");
   assert.equal(await page.locator('a[href="#student-coordinators"]').count(), 1);
   assert.equal(await page.locator('a[href$="/Placement-Policy.pdf"]').count(), 1);
+  await page.locator('a[href="#student-coordinators"]').click();
+  const firstEmail = await page
+    .locator('#coordinator-results a[href^="mailto:"]')
+    .first()
+    .innerText();
+  await page.locator("#student-coordinators").getByRole("searchbox").fill(firstEmail);
+  assert.equal(await page.locator("#coordinator-results li").count(), 1);
+  await page.locator('a[href="/team#jais-internships"]').click();
+  await checkRoute("/team", "Meet the CDC team");
   const jais = page.locator("#jais-internships");
   assert.match(await jais.innerText(), /first-, second- and third-year B\.Tech students at Jais/);
   assert.equal(await jais.locator('a[href^="mailto:"]').count(), 7);
+  assert.equal(await page.locator(".staff li").count(), 5);
+  await page.locator('#main-nav a[href="/#about"]').click();
+  await page.waitForURL(new URL("/#about", base).href);
+  await page.locator('#main-nav a[href="/#about"][aria-current="location"]').waitFor();
+  assert.equal(await page.locator("h2#about-title").innerText(), "What is the CDC?");
+  assert.doesNotMatch(
+    await page.locator("#achievements").textContent(),
+    /\bCSE\b|computer science|placement brochure/i,
+  );
+  await brand.click();
+  await checkRoute("/", "Career Development Cell");
+  await page.locator('.hero a[href="/recruiters"]').click();
+  await checkRoute("/recruiters", "Hire from RGIPT");
+  assert.equal(await page.locator("#facilities li").count(), 3);
+  await page.locator('a[href="#facilities"]').click();
+  assert.ok(
+    await page
+      .locator("#facilities")
+      .evaluate((el) => el.getBoundingClientRect().top < innerHeight),
+  );
   const directory = page.locator("#past-recruiters");
-  for (const section of [page.locator("#achievements"), directory]) {
-    assert.doesNotMatch(
-      await section.textContent(),
-      /\bCSE\b|computer science|placement brochure/i,
-    );
-  }
+  assert.doesNotMatch(
+    await directory.textContent(),
+    /\bCSE\b|computer science|placement brochure/i,
+  );
   const sector = (name) => directory.getByRole("button", { name, exact: true });
   const season = directory.getByRole("combobox", { name: "Recruiter placement season" });
   const search = directory.getByRole("searchbox");
@@ -142,7 +197,6 @@ test("Bilingual homepage, campus media, section links and placement archive", as
   await checkRecruiterStyles();
   await track.press("Home");
   await directory.locator('[aria-label="Previous recruiters"]:disabled').waitFor();
-  await page.locator(".brand").click();
   for (const width of [320, 390, 768, 991, 1280, 1440, 1850]) {
     await page.setViewportSize({ width, height: 820 });
     await checkRecruiterStyles();
@@ -150,28 +204,69 @@ test("Bilingual homepage, campus media, section links and placement archive", as
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       String(width),
     );
-    const menu = page.getByRole("button", { name: "Open menu" });
-    if (await menu.isVisible()) await menu.click();
-    await page.locator('#main-nav a[href="#placements"]').click();
-    await page
-      .locator('#main-nav a[href="#placements"][aria-current]')
-      .waitFor({ state: "attached" });
-    assert.equal(await crest.evaluate((img) => getComputedStyle(img).opacity), "1");
-    await page.locator(".brand").click();
-    await page.waitForFunction(() => scrollY === 0);
-    await page.locator(".site-header:not([data-pinned])").waitFor();
   }
+  await directory.scrollIntoViewIfNeeded();
+  await page.locator(".site-header[data-pinned]").waitFor();
+  assert.equal(await crest.evaluate((img) => getComputedStyle(img).opacity), "1");
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.locator('#main-nav a[href="/placements"]').click();
+  await checkRoute("/placements", "Placement statistics");
+  await page.waitForFunction(() => scrollY === 0);
+  await page.getByRole("button", { name: "Open menu" }).waitFor();
+  await page.locator("#placement-highlights").waitFor();
   assert.equal(await page.locator('#placements li a[href*=".pdf"]').count(), 6);
   assert.equal(await page.locator('#placements a[href*="Annual-Reports"]').count(), 0);
   assert.equal(await page.getByRole("link", { name: "RGIPT archive" }).count(), 1);
-  await page.locator('header a[href="#contact"]').click();
-  await page.locator('header a[href="#contact"][aria-current]').waitFor();
+  await page.locator('header a[href="/#contact"]').click();
+  await page.locator('header a[href="/#contact"][aria-current]').waitFor();
   for (const inbox of ["cdc_office", "chairman_cdc", "vicechairperson_cdc"]) {
     assert.equal(await page.locator(`#contact a[href="mailto:${inbox}@rgipt.ac.in"]`).count(), 1);
   }
+  const arjun = page.locator('#contact a[href="tel:+918929521609"]');
+  const karan = page.locator('#contact a[href="tel:+915352704811"]');
+  assert.match(await arjun.innerText(), /Mobile[\s\S]*\(Dr\. Arjun Deo\)/);
+  assert.match(await karan.innerText(), /Faculty office[\s\S]*\(Dr\. Karan Malik\)/);
+  await brand.click();
+  await page.waitForFunction(() => scrollY === 0 && location.hash === "");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await page.locator('#main-nav a[href="/students"]').click();
+  await checkRoute("/students", "Prepare for placements");
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  const shortcut = page.locator('a[href="#student-coordinators"]');
+  assert.ok(
+    (await shortcut.boundingBox()).y < (await page.locator(".students img").boundingBox()).y,
+  );
+  await shortcut.click();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.locator('#main-nav a[href="/students"]').click();
+  await page.waitForFunction(() => scrollY === 0 && location.hash === "");
   const footer = page.getByRole("contentinfo");
   assert.equal(await footer.getByRole("link", { name: "Campus map" }).count(), 1);
   await footer.getByRole("link", { name: "Back to top" }).click();
   await page.waitForFunction(() => scrollY === 0);
+  await visit("/about");
+  await page.waitForURL(new URL("/#about", base).href);
+  for (const [bookmark, destination] of [
+    ["recruiters", "/recruiters"],
+    ["facilities", "/recruiters#facilities"],
+    ["past-recruiters", "/recruiters#past-recruiters"],
+    ["placements", "/placements"],
+    ["placement-highlights", "/placements#placement-highlights"],
+    ["students", "/students"],
+    ["student-coordinators", "/students#student-coordinators"],
+    ["team", "/team"],
+    ["jais-internships", "/team#jais-internships"],
+  ]) {
+    await visit("/#" + bookmark);
+    await page.waitForURL(new URL(destination, base).href);
+    if (destination.includes("#")) {
+      await page.waitForFunction((id) => {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        return top >= document.querySelector(".site-header").offsetHeight - 1 && top < innerHeight;
+      }, bookmark);
+    }
+  }
   assert.deepEqual(errors, []);
 });

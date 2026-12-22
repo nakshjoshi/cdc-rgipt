@@ -1,6 +1,6 @@
 # Career Development Cell · RGIPT
 
-The CDC serves all RGIPT campuses from Bengaluru. The public website is a read-only, vertically scrolling Next.js page. It uses TypeScript, React, Lucide icons, local DM Sans files and plain CSS. The current data lives in the project. No database, account, external font service or API key is needed to run it.
+The CDC serves all RGIPT campuses from Bengaluru. The read-only Next.js site has a welcome page and four dedicated pages for recruitment, placement results, student services and the team. It uses TypeScript, React, Lucide icons, local DM Sans files and plain CSS. The current data lives in the project. No database, account, external font service or API key is needed to run it.
 
 ## CMS preview through Phase 4
 
@@ -26,11 +26,17 @@ npm run build
 npm start
 ```
 
-The homepage is prerendered at build time. Changing the production content requires another build and deployment. The development server refreshes local changes automatically.
+Next.js prerenders all public routes at build time. Changing the production content requires another build and deployment. The development server refreshes local changes automatically.
+
+With Chrome installed and the web server running, use `node --test tests/homepage.mjs` to check navigation, old bookmarks, mobile layouts, shared contacts and both directories. Set `CDC_WEB_URL` to test a different server.
+
+## Public navigation
+
+The [route and content guide](CDC-PLAN.md#public-routes-and-ownership) records where each section belongs. About and Contact jump to sections of Home. The other links open dedicated URLs. The common layout keeps the theme control and sticky navigation available throughout.
 
 ## Appearance
 
-The site follows the device theme until a visitor chooses a mode. On desktop, the sun or moon beside **Contact us** switches themes. In the compact menu, **Dark mode** appears below the section links. The browser saves the choice locally under `rgipt-cdc-theme`. If storage is blocked, the choice lasts for the current page.
+The site follows the device theme until a visitor chooses a mode. On desktop, the sun or moon beside **Contact us** switches themes. In the compact menu, **Dark mode** appears below the navigation links. The browser saves the choice locally under `rgipt-cdc-theme`. If storage is blocked, the choice lasts for the current page.
 
 The [initial theme script](apps/web/app/theme.ts) runs before the first paint. The [switch](apps/web/components/theme-toggle.tsx) keeps open tabs in sync. Use the colour variables in [globals.css](apps/web/app/globals.css) for new sections and check both themes on phone and desktop.
 
@@ -38,11 +44,14 @@ The [initial theme script](apps/web/app/theme.ts) runs before the first paint. T
 
 | Path | Purpose |
 | --- | --- |
-| [apps/web/content/campus.ts](apps/web/content/campus.ts) | Institute links, gallery captions, hiring steps, staff, notices, Bengaluru placement report and Jais internship contacts |
+| [apps/web/content/campus.ts](apps/web/content/campus.ts) | Institute links, gallery captions, hiring steps, staff, notices, navigation and Jais internship contacts |
 | [apps/web/content/coordinators.ts](apps/web/content/coordinators.ts) | Bengaluru roster, department and branch labels, approved phone numbers, institute addresses and optional photos |
 | [apps/web/content/placements.ts](apps/web/content/placements.ts) | Dated RGIPT reports, denominators, field totals, published compensation summaries and PDF links |
 | [apps/web/content/highlights.ts](apps/web/content/highlights.ts) | Class of 2027 placement and internship announcements, captions and alternative text |
-| [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage sections, email template and public resource links |
+| [apps/web/app](apps/web/app) | Shared layout, welcome page and individual route folders |
+| [apps/web/content/about.ts](apps/web/content/about.ts) | CDC introduction, Chairperson’s draft, recruitment strengths and campus facilities |
+| [apps/web/content/past-recruiters.ts](apps/web/content/past-recruiters.ts) | Ordered employer directory and featured recruiters |
+| [apps/web/content/hiring.ts](apps/web/content/hiring.ts) | Shared recruitment email template |
 | [apps/web/components](apps/web/components) | Navigation, galleries, placement explorer, directory, office contact routes and copy controls |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Design tokens, layout, keyboard focus, responsive rules and reduced motion |
 | [apps/web/app/directory.css](apps/web/app/directory.css) | Staff, student coordinator and internship directory layouts |

@@ -1,7 +1,6 @@
 /* Keep the same portrait crop and email treatment across the three directories. */
-.team { border-top: 1px solid var(--line) }
+.team .heading-row { flex-wrap: wrap }
 .team-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(16px, 2vw, 34px) }
-.team-links a[href^="#"]:hover svg { transform: translateY(3px) }
 .portrait {
   display: grid;
   place-items: center;
@@ -43,7 +42,7 @@
   /* Both vice-chairpersons use the longer shared address. */
   grid-template-columns: 1fr 1.23fr 1.23fr 1fr 1fr;
   gap: 12px clamp(16px, 5vw - 50px, 32px);
-  margin: 48px 0 42px;
+  margin-top: 48px;
 }
 .staff li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 12px; align-items: start }
 .staff .portrait { margin-bottom: 6px }
@@ -56,7 +55,7 @@
 
 /* Student contacts */
 .student-directory { border-top: 1px solid var(--line); padding-top: 44px }
-.student-directory h3 { font-size: clamp(1.55rem, 2.15vw, 2rem); letter-spacing: -.04em; text-wrap: balance }
+.student-directory h2 { font-size: clamp(1.55rem, 2.15vw, 2rem); letter-spacing: -.04em; text-wrap: balance }
 .directory-search {
   background: var(--surface);
   display: flex;
@@ -242,7 +241,7 @@
 @media (max-width: 760px) {
   .team .heading-row { gap: 12px }
   .team-links { font-size: .91rem }
-  .staff { --portrait-size: 66px; display: grid; grid-template-columns: 1fr; gap: 0; margin: 16px 0 22px }
+  .staff { --portrait-size: 66px; display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 16px }
   .staff li { display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto; grid-row: auto; gap: 5px 16px; text-align: left; padding: 18px 0 }
   .staff li+li { border-top: 1px solid var(--line) }
   .staff .portrait { margin: 0; grid-row: span 2; align-self: start }
