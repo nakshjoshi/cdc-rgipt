@@ -7,12 +7,12 @@ import {
   FileText,
   GraduationCap,
   Mail,
-  Inbox,
   Phone,
   ScrollText,
   UsersRound,
 } from "lucide-react";
 import { Header } from "../components/header";
+import { About } from "../components/about";
 import { CampusGallery } from "../components/campus-gallery";
 import { Contact, Footer } from "../components/contact";
 import {
@@ -24,7 +24,6 @@ import {
   notices,
   office,
   staff,
-  viceChairMailbox,
 } from "../content/campus";
 import { Placements } from "../components/placements";
 import { PlacementHighlights } from "../components/placement-highlights";
@@ -216,6 +215,7 @@ function Students() {
 }
 
 function EmailLink({ person }: { person: DirectoryContact }) {
+  const [mailbox, domain] = person.email.split("@");
   return (
     <a
       className="person-email"
@@ -223,7 +223,10 @@ function EmailLink({ person }: { person: DirectoryContact }) {
       aria-label={`Email ${person.name} at ${person.email}`}
     >
       <Mail size={16} />
-      <span>{person.email}</span>
+      <span>
+        {mailbox}
+        <wbr />@{domain}
+      </span>
     </a>
   );
 }
@@ -245,12 +248,6 @@ function StaffContacts({ person }: { person: DirectoryContact }) {
           </span>
         </a>
       ))}
-      {person.alternateEmail && (
-        <a href={`mailto:${person.alternateEmail}`} title={person.alternateEmail}>
-          <Inbox size={16} />
-          {person.alternateEmail === viceChairMailbox ? "Shared VC inbox" : "Chairman’s inbox"}
-        </a>
-      )}
     </div>
   );
 }
@@ -265,7 +262,7 @@ function Directory({
   return (
     <ul className={`directory ${layout}`}>
       {people.map((person) => (
-        <li key={person.email}>
+        <li key={person.name}>
           <Portrait photo={person.photo} />
           <div>
             {person.title && <span className="position">{person.role}</span>}
@@ -332,6 +329,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Welcome />
+        <About />
         <Recruiters />
         <Placements />
         <PlacementHighlights />

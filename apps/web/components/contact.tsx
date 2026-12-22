@@ -5,7 +5,7 @@ import { Portrait } from "./portrait";
 import styles from "./contact.module.css";
 
 function Leadership({ title, email }: { title: string; email: string }) {
-  const members = staff.filter((person) => person.alternateEmail === email);
+  const members = staff.filter((person) => person.email === email);
   const mobile = members.length === 1 && members[0].phones?.find((p) => p.label === "Mobile");
 
   return (
@@ -13,7 +13,7 @@ function Leadership({ title, email }: { title: string; email: string }) {
       <div className={styles.identity}>
         <div className={styles.portraits}>
           {members.map((person) => (
-            <Portrait key={person.email} photo={person.photo} />
+            <Portrait key={person.name} photo={person.photo} />
           ))}
         </div>
         <div>

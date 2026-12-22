@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   bengaluruReport,
   chairMailbox,
+  jaisDepartmentCoordinators,
   staff,
   viceChairMailbox,
 } from "../apps/web/content/campus.ts";
@@ -83,11 +84,23 @@ test("Each placement announcement has its own poster, thumbnail and alternative 
   }
 });
 
+test("CDC leadership uses role mailboxes while Jais retains its department contact", () => {
+  const recipients = (email) =>
+    staff.filter((person) => person.email === email).map((person) => person.name);
+  assert.deepEqual(recipients(chairMailbox), ["Dr. Jaya Srivastava"]);
+  assert.deepEqual(recipients(viceChairMailbox), ["Dr. Arjun Deo", "Dr. Karan Malik"]);
+  assert.equal(
+    jaisDepartmentCoordinators.find((person) => person.role === "Chemical Engineering")?.email,
+    "kmallik@rgipt.ac.in",
+  );
+});
+
 test("The directory has usable public contact routes and local portraits", () => {
-  assert.equal(staff.filter((person) => person.alternateEmail === chairMailbox).length, 1);
-  assert.equal(staff.filter((person) => person.alternateEmail === viceChairMailbox).length, 2);
   const people = [...staff, ...coordinators];
-  assert.equal(new Set(people.map((person) => person.email)).size, people.length);
+  assert.equal(new Set(staff.map((person) => person.name)).size, staff.length);
+  const emails = people.map((person) => person.email);
+  const duplicates = emails.filter((email, index) => emails.indexOf(email) !== index);
+  assert.deepEqual(duplicates, [viceChairMailbox]);
   for (const person of people) {
     assert.match(person.email, /^[^\s@]+@rgipt\.ac\.in$/);
     if (person.photo) {

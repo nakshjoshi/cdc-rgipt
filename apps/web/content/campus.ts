@@ -13,6 +13,7 @@ export const links = {
 
 export const navigation = [
   { id: "home", title: "Home" },
+  { id: "about", title: "About" },
   { id: "recruiters", title: "Recruiters" },
   { id: "placements", title: "Placements" },
   { id: "students", title: "Students" },
@@ -61,14 +62,12 @@ export type Contact = {
   role: string;
   title?: string;
   email: string;
-  alternateEmail?: string;
   phones?: { label: "Faculty office" | "Mobile"; number: string }[];
   photo: string;
 };
 
 const karanMalik = {
   name: "Dr. Karan Malik",
-  email: "kmallik@rgipt.ac.in",
   photo: "karan",
 };
 
@@ -76,8 +75,7 @@ export const staff: Contact[] = [
   {
     name: "Dr. Jaya Srivastava",
     role: "Chairman, CDC",
-    email: "jsrivastava@rgipt.ac.in",
-    alternateEmail: chairMailbox,
+    email: chairMailbox,
     phones: [
       { label: "Mobile", number: "+91 98114 25547" },
       { label: "Faculty office", number: "+91 535 270 4525" },
@@ -87,15 +85,14 @@ export const staff: Contact[] = [
   {
     name: "Dr. Arjun Deo",
     role: "Vice-Chairperson",
-    email: "arjund@rgipt.ac.in",
-    alternateEmail: viceChairMailbox,
+    email: viceChairMailbox,
     phones: [{ label: "Mobile", number: "+91 89295 21609" }],
     photo: "arjun",
   },
   {
     ...karanMalik,
     role: "Vice-Chairperson",
-    alternateEmail: viceChairMailbox,
+    email: viceChairMailbox,
     phones: [{ label: "Faculty office", number: "+91 535 270 4811" }],
   },
   {
@@ -132,7 +129,7 @@ export const jaisInternshipCommittee: Contact[] = [
 ];
 
 export const jaisDepartmentCoordinators: Contact[] = [
-  { ...karanMalik, role: "Chemical Engineering" },
+  { ...karanMalik, role: "Chemical Engineering", email: "kmallik@rgipt.ac.in" },
   {
     name: "Dr. Amit Saxena",
     role: "Petroleum Engineering",
